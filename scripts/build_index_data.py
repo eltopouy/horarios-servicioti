@@ -694,7 +694,7 @@ guias_maestras = [
         "badge": "Precios y Boletos",
         "icono": "🎫",
         "color": "#b45309",
-        "url": "https://www.servicioti.com.uy/2024/03/c5-c4-c3-c2-c1-214-directo-precio.html"
+        "url": "https://www.servicioti.com.uy/p/precios-boletos-suburbanos-cutcsa.html"
     },
     {
         "id": "guia-portal-historico",
@@ -704,9 +704,86 @@ guias_maestras = [
         "badge": "Portal Central",
         "icono": "🏛️",
         "color": "#0f172a",
-        "url": "https://www.servicioti.com.uy/2022/12/horarios-omnibus.html"
+        "url": "https://www.servicioti.com.uy/p/horarios-omnibus.html"
     }
 ]
+
+# 4B. Remapear cualquier URL antigua (/YYYY/MM/...) a su página canónica /p/... vigente
+import csv as _csv
+from urllib.parse import urlparse as _urlparse
+
+_manager_dir = os.path.join(SCRATCH_DIR, "servicioti-horarios-manager")
+_redirects_csv = os.path.join(_manager_dir, "manifests", "redirects_301.csv")
+_registry_json = os.path.join(_manager_dir, "registry", "pages_registry.json")
+_BLOG_BASE = "https://www.servicioti.com.uy"
+
+_redirect_map = {}
+if os.path.exists(_redirects_csv):
+    with open(_redirects_csv, "r", encoding="utf-8-sig", newline="") as _f:
+        for _row in _csv.DictReader(_f):
+            _src = (_row.get("from_path") or "").strip()
+            _dst = (_row.get("to_path") or "").strip()
+            if _src and _dst:
+                _redirect_map[_src] = f"{_BLOG_BASE}{_dst}" if _dst.startswith("/") else _dst
+
+_canonical_by_op_line = {}
+if os.path.exists(_registry_json):
+    _reg = json.load(open(_registry_json, encoding="utf-8"))
+    for _entry in (_reg.get("lines") or {}).values():
+        if _entry.get("pageId"):
+            _op = str(_entry.get("empresa") or "").strip().lower()
+            _lid = str(_entry.get("lineId") or "").strip().upper()
+            _canonical_by_op_line[(_op, _lid)] = (_entry.get("liveUrl") or _entry.get("targetUrl") or "").strip()
+
+def _canon_url(raw_url):
+    if not raw_url or not isinstance(raw_url, str):
+        return raw_url
+    _p = _urlparse(raw_url)
+    if _p.netloc in ("www.servicioti.com.uy", "servicioti.com.uy") and _p.path in _redirect_map:
+        return _redirect_map[_p.path]
+    return raw_url
+
+_remapped_lines = 0
+for _l in lineas_master:
+    _emp_low = str(_l.get("empresa") or "").strip().lower()
+    _lid_up = str(_l.get("codigoCorto") or _l.get("id") or "").strip().upper().replace(" (CUTCSA)", "")
+    _canon = _canonical_by_op_line.get((_emp_low, _lid_up))
+    if not _canon and _emp_low == "copsa" and _lid_up in ("713", "ESTE", "LÍNEA ESTE"):
+        _canon = _canonical_by_op_line.get(("copsa este", _lid_up))
+    if _canon:
+        if _l["url"] != _canon:
+            _l["url"] = _canon
+            _remapped_lines += 1
+        if isinstance(_l.get("urlsPorDia"), dict):
+            for _dk in list(_l["urlsPorDia"].keys()):
+                _l["urlsPorDia"][_dk] = _canon
+    else:
+        _l["url"] = _canon_url(_l.get("url"))
+        if isinstance(_l.get("urlsPorDia"), dict):
+            for _dk in list(_l["urlsPorDia"].keys()):
+                _l["urlsPorDia"][_dk] = _canon_url(_l["urlsPorDia"][_dk])
+
+    # Limpiar postsRelacionados: remapear 301 y evitar duplicados exactos de URL
+    _seen_rel = set()
+    _clean_rel = []
+    for _pr in (_l.get("postsRelacionados") or []):
+        _nu = _canon_url(_pr.get("url"))
+        if _nu and _nu not in _seen_rel:
+            _seen_rel.add(_nu)
+            _clean_rel.append({**_pr, "url": _nu})
+    _l["postsRelacionados"] = _clean_rel
+
+_seen_arch = set()
+_clean_arch = []
+for _ap in archivo_blogger_list:
+    _nu = _canon_url(_ap.get("url"))
+    if _nu and _nu not in _seen_arch:
+        _seen_arch.add(_nu)
+        _clean_arch.append({**_ap, "url": _nu})
+archivo_blogger_list = _clean_arch
+for _g in guias_maestras:
+    _g["url"] = _canon_url(_g.get("url"))
+print(f"🔗 URLs canónicas /p/... aplicadas: {_remapped_lines} líneas actualizadas, {len(archivo_blogger_list)} posts únicos en archivo.")
 
 # 5. Compilar Índice Geográfico de Localidades (A-Z)
 localidades_map = {}

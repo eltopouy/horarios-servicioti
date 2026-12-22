@@ -569,7 +569,7 @@ html_doc = f"""<!DOCTYPE html>
         <div class="faq-card">
           <h3>🏖️ ¿Qué líneas van a la Costa de Oro, Piriápolis y Punta del Este?</h3>
           <p>
-            Hacia <strong>Ciudad de la Costa y Costa de Oro</strong> operan COPSA (700, 705, 707, 708, 709, 710, 711, 712, 713, 714, 7E5, 7E7R, 7E8D, 7E8R, 8E7R, 8E8R), CUTCSA (C1, C2, C3, C4, C5) y COETC (222 y 222D). Hacia <strong>Piriápolis, Balneario San Francisco, Maldonado y Punta del Este</strong> opera la <a href="https://www.servicioti.com.uy/2026/10/horarios-copsa-linea-este-montevideo.html" target="_blank" rel="noopener" style="color: var(--brand-primary); font-weight: 700;">Línea Este de COPSA</a>.
+            Hacia <strong>Ciudad de la Costa y Costa de Oro</strong> operan COPSA (700, 705, 707, 708, 709, 710, 711, 712, 713, 714, 7E5, 7E7R, 7E8D, 7E8R, 8E7R, 8E8R), CUTCSA (C1, C2, C3, C4, C5) y COETC (222 y 222D). Hacia <strong>Piriápolis, Balneario San Francisco, Maldonado y Punta del Este</strong> opera la <a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-este.html" target="_blank" rel="noopener" style="color: var(--brand-primary); font-weight: 700;">Línea Este de COPSA</a>.
           </p>
         </div>
       </div>
@@ -595,19 +595,19 @@ html_doc = f"""<!DOCTYPE html>
             <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-guia-de-todas-las-lineas.html" target="_blank" rel="noopener">Guía Oficial COPSA (52 Líneas)</a></li>
             <li><a href="https://www.servicioti.com.uy/p/horarios-cutcsa-guia-de-lineas-c-d-l.html" target="_blank" rel="noopener">Guía Oficial CUTCSA (Líneas C, D y L)</a></li>
             <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-este-y-linea-713.html" target="_blank" rel="noopener">Guía COPSA Línea Este y 713</a></li>
-            <li><a href="https://www.servicioti.com.uy/2024/03/222-222d-horarios-dias-habiles-coetc.html" target="_blank" rel="noopener">Horarios COETC 222 y 222D</a></li>
-            <li><a href="https://www.servicioti.com.uy/2024/03/c5-c4-c3-c2-c1-214-directo-precio.html" target="_blank" rel="noopener">Precios de Boletos Suburbanos</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-coetc-guia-lineas-suburbanas.html" target="_blank" rel="noopener">Horarios COETC 222 y 222D</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/precios-boletos-suburbanos-cutcsa.html" target="_blank" rel="noopener">Precios de Boletos Suburbanos</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>🔥 Líneas Más Consultadas</h4>
           <ul>
-            <li><a href="https://www.servicioti.com.uy/2026/09/horarios-copsa-linea-710-710-montevideo.html" target="_blank" rel="noopener">COPSA Línea 710 (Parque del Plata)</a></li>
-            <li><a href="https://www.servicioti.com.uy/2026/10/horarios-copsa-linea-este-montevideo.html" target="_blank" rel="noopener">COPSA Línea Este (Punta del Este / Piriápolis)</a></li>
-            <li><a href="https://www.servicioti.com.uy/2026/10/horarios-copsa-linea-713-montevideo.html" target="_blank" rel="noopener">COPSA Línea 713 (Jaureguiberry)</a></li>
-            <li><a href="https://www.servicioti.com.uy/2026/09/horarios-cutcsa-linea-c4-montevideo.html" target="_blank" rel="noopener">CUTCSA Línea C4 (Parque del Plata)</a></li>
-            <li><a href="https://www.servicioti.com.uy/2026/09/horarios-copsa-linea-7a-7a-montevideo.html" target="_blank" rel="noopener">COPSA Línea 7A (Montevideo / Pando)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-710.html" target="_blank" rel="noopener">COPSA Línea 710 (Parque del Plata)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-este.html" target="_blank" rel="noopener">COPSA Línea Este (Punta del Este / Piriápolis)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-713.html" target="_blank" rel="noopener">COPSA Línea 713 (Jaureguiberry)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-cutcsa-linea-c4.html" target="_blank" rel="noopener">CUTCSA Línea C4 (Parque del Plata)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-7a.html" target="_blank" rel="noopener">COPSA Línea 7A (Montevideo / Pando)</a></li>
           </ul>
         </div>
 

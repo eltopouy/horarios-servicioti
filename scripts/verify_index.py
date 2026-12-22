@@ -52,8 +52,18 @@ def run_tests():
     blogger_links = re.findall(r'href="(https://www\.servicioti\.com\.uy/[^"]+)"', html_content)
     unique_blogger_links = set(blogger_links)
 
-    if len(unique_blogger_links) < 150:
-        errors.append(f"Se esperaban >= 150 enlaces únicos a Blogger en index.html, encontrados: {len(unique_blogger_links)}")
+    if len(unique_blogger_links) < 90:
+        errors.append(f"Se esperaban >= 90 enlaces únicos a Blogger en index.html, encontrados: {len(unique_blogger_links)}")
+
+    # Verificar que no haya enlaces antiguos /YYYY/MM/ redirigidos por 301
+    legacy_redirects_csv = os.path.join(os.path.dirname(BASE_DIR), "servicioti-horarios-manager", "manifests", "redirects_301.csv")
+    if os.path.exists(legacy_redirects_csv):
+        import csv as _csv
+        with open(legacy_redirects_csv, encoding="utf-8-sig", newline="") as _f:
+            redirected_paths = {row["from_path"].strip() for row in _csv.DictReader(_f) if row.get("from_path")}
+        stale_links = sorted(u for u in unique_blogger_links if any(u.endswith(p) for p in redirected_paths))
+        if stale_links:
+            errors.append(f"Se encontraron enlaces antiguos sujetos a redirección 301 ({len(stale_links)}): {stale_links[:5]}")
 
     # Verificar que no haya enlaces rotos a carpetas locales lineas/*.html
     local_schedule_links = re.findall(r'href="lineas/[^"]+"', html_content)
