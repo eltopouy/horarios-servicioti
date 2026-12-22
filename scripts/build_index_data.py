@@ -709,6 +709,7 @@ guias_maestras = [
 ]
 
 # 4B. Remapear cualquier URL antigua (/YYYY/MM/...) a su página canónica /p/... vigente
+#     y superponer horarios verificados (COPSA Este Verano 2026-2027 y COETC 222/222D oficiales)
 import csv as _csv
 from urllib.parse import urlparse as _urlparse
 
@@ -716,6 +717,38 @@ _manager_dir = os.path.join(SCRATCH_DIR, "servicioti-horarios-manager")
 _redirects_csv = os.path.join(_manager_dir, "manifests", "redirects_301.csv")
 _registry_json = os.path.join(_manager_dir, "registry", "pages_registry.json")
 _BLOG_BASE = "https://www.servicioti.com.uy"
+
+_verified_overlays = {}
+for _season_name, _sub, _fn in [
+    ("verano-2026-2027", "copsa-este", "linea-este.json"),
+    ("verano-2026-2027", "copsa-este", "713.json"),
+    ("invierno-2026", "coetc", "222.json"),
+    ("invierno-2026", "coetc", "222d.json"),
+]:
+    _fp = os.path.join(_manager_dir, "data", "seasons", _season_name, _sub, _fn)
+    if os.path.exists(_fp):
+        _d = json.load(open(_fp, encoding="utf-8"))
+        if _d.get("seasonStatus") == "verified":
+            _verified_overlays[(str(_d.get("empresa") or "").lower(), str(_d.get("id") or "").upper())] = _d
+
+def _plain_times(_arr):
+    return [str(_e.get("hora") or _e.get("time") or "").strip() if isinstance(_e, dict) else str(_e or "").strip() for _e in (_arr or []) if (isinstance(_e, dict) and (_e.get("hora") or _e.get("time"))) or (not isinstance(_e, dict) and str(_e or "").strip())]
+
+for _l in lineas_master:
+    _ek = str(_l.get("empresa") or "").strip().lower()
+    _lk = str(_l.get("codigoCorto") or _l.get("id") or "").strip().upper().replace(" (CUTCSA)", "")
+    _ov = _verified_overlays.get((_ek, _lk))
+    if not _ov and _ek == "copsa" and _lk in ("713", "ESTE", "LÍNEA ESTE"):
+        _ov = _verified_overlays.get(("copsa este", _lk if _lk != "ESTE" else "LÍNEA ESTE"))
+    if _ov and _ov.get("salidas"):
+        _ps = {
+            _dt: {"ida": _plain_times(_ov["salidas"][_dt]["ida"]), "vuelta": _plain_times(_ov["salidas"][_dt]["vuelta"])}
+            for _dt in ("habiles", "sabados", "domingos")
+        }
+        _pf = {_dt: len(_ps[_dt]["ida"]) + len(_ps[_dt]["vuelta"]) for _dt in ("habiles", "sabados", "domingos")}
+        _pf["total"] = _pf["habiles"] + _pf["sabados"] + _pf["domingos"]
+        _l["salidas"] = _ps
+        _l["frecuencias"] = _pf
 
 _redirect_map = {}
 if os.path.exists(_redirects_csv):
