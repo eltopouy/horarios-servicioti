@@ -719,17 +719,21 @@ _registry_json = os.path.join(_manager_dir, "registry", "pages_registry.json")
 _BLOG_BASE = "https://www.servicioti.com.uy"
 
 _verified_overlays = {}
-for _season_name, _sub, _fn in [
-    ("verano-2026-2027", "copsa-este", "linea-este.json"),
-    ("verano-2026-2027", "copsa-este", "713.json"),
-    ("invierno-2026", "coetc", "222.json"),
-    ("invierno-2026", "coetc", "222d.json"),
-]:
-    _fp = os.path.join(_manager_dir, "data", "seasons", _season_name, _sub, _fn)
-    if os.path.exists(_fp):
-        _d = json.load(open(_fp, encoding="utf-8"))
-        if _d.get("seasonStatus") == "verified":
-            _verified_overlays[(str(_d.get("empresa") or "").lower(), str(_d.get("id") or "").upper())] = _d
+_verano_dir = os.path.join(_manager_dir, "data", "seasons", "verano-2026-2027")
+if os.path.isdir(_verano_dir):
+    for _sub in sorted(os.listdir(_verano_dir)):
+        _sub_path = os.path.join(_verano_dir, _sub)
+        if not os.path.isdir(_sub_path):
+            continue
+        for _fn in sorted(os.listdir(_sub_path)):
+            if not _fn.endswith(".json"):
+                continue
+            _fp = os.path.join(_sub_path, _fn)
+            _d = json.load(open(_fp, encoding="utf-8"))
+            if _d.get("seasonStatus") == "verified":
+                _ek_ov = str(_d.get("empresa") or "").strip().lower()
+                _lk_ov = str(_d.get("id") or "").strip().upper().replace(" (CUTCSA)", "")
+                _verified_overlays[(_ek_ov, _lk_ov)] = _d
 
 def _plain_times(_arr):
     return [str(_e.get("hora") or _e.get("time") or "").strip() if isinstance(_e, dict) else str(_e or "").strip() for _e in (_arr or []) if (isinstance(_e, dict) and (_e.get("hora") or _e.get("time"))) or (not isinstance(_e, dict) and str(_e or "").strip())]

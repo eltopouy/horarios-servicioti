@@ -76,7 +76,7 @@ schema_json_ld = {
             "@type": "CollectionPage",
             "@id": "https://horarios.servicioti.com.uy/#collection",
             "url": "https://horarios.servicioti.com.uy/",
-            "name": "Directorio Maestro de Horarios de Ómnibus COPSA, CUTCSA, Línea Este y COETC (Actualizado 2026)",
+            "name": "Directorio Maestro de Horarios de Ómnibus COPSA, CUTCSA, Línea Este y COETC (Verano 2026–2027)",
             "isPartOf": {"@id": "https://horarios.servicioti.com.uy/#website"},
             "about": "Horarios de transporte colectivo urbano, suburbano e interdepartamental en Montevideo, Canelones y Maldonado, Uruguay.",
             "mainEntity": {
@@ -262,7 +262,7 @@ html_doc = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Horarios de Ómnibus Uruguay 2026: COPSA, CUTCSA, Línea Este y COETC | ServicioTI</title>
+  <title>Horarios de Ómnibus Uruguay Verano 2026–2027: COPSA, CUTCSA, Línea Este y COETC | ServicioTI</title>
   <meta name="description" content="Índice oficial inteligente de horarios de ómnibus suburbanos, interdepartamentales, diferenciales y locales de Uruguay. Buscador en vivo de las 90 líneas de COPSA, CUTCSA, Línea Este y COETC por localidad, corredor y horario con acceso directo a ServicioTI.com.uy.">
   <meta name="keywords" content="horarios omnibus uruguay, horarios copsa, horarios cutcsa, horarios linea este copsa, horarios coetc 222, horarios 710, horarios 711, horarios 712, horarios 713, horarios 714, horarios c1 c2 c3 c4 c5, omnibus montevideo canelones, omnibus punta del este piriapolis, servicioti horarios">
   <meta name="author" content="Andrés Franchi Ugartemendía - ServicioTI.com.uy">
@@ -273,7 +273,7 @@ html_doc = f"""<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Horarios de Ómnibus ServicioTI">
   <meta property="og:url" content="https://horarios.servicioti.com.uy/">
-  <meta property="og:title" content="🚌 Índice Oficial de Horarios de Ómnibus Uruguay 2026 (COPSA • CUTCSA • Línea Este • COETC)">
+  <meta property="og:title" content="🚌 Índice Oficial de Horarios de Ómnibus Uruguay Verano 2026–2027 (COPSA • CUTCSA • Línea Este • COETC)">
   <meta property="og:description" content="Buscador instantáneo de 90 líneas, 89 localidades y Radar de Próximo Coche en vivo. Consulta todas las planillas oficiales en ServicioTI.com.uy.">
   <meta property="og:image" content="https://horarios.servicioti.com.uy/assets/icons/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -282,7 +282,7 @@ html_doc = f"""<!DOCTYPE html>
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🚌 Horarios de Ómnibus Uruguay 2026 | Índice Inteligente ServicioTI">
+  <meta name="twitter:title" content="🚌 Horarios de Ómnibus Uruguay Verano 2026–2027 | Índice Inteligente ServicioTI">
   <meta name="twitter:description" content="Encuentra tu próximo ómnibus de COPSA, CUTCSA, Línea Este y COETC en segundos. 90 líneas y 159 guías enlazadas a ServicioTI.com.uy.">
   <meta name="twitter:image" content="https://horarios.servicioti.com.uy/assets/icons/og-banner.png">
 
@@ -308,7 +308,7 @@ html_doc = f"""<!DOCTYPE html>
       <a href="#top" class="brand-logo">
         <img src="assets/icons/favicon.svg" alt="Logo Horarios ServicioTI" width="36" height="36">
         <span>Horarios <span style="color: var(--brand-primary);">ServicioTI</span></span>
-        <span class="brand-tag">Uruguay 2026</span>
+        <span class="brand-tag">Verano 2026–2027</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegación rápida del índice">
