@@ -19,7 +19,8 @@ Aplicación web profesional e índice maestro interactivo alojado en `horarios.s
 - Python 3 (Compiladores `build_index_data.py`, `build_html.py`, `verify_index.py`)
 
 ## ✅ Estado
-**✅ Completado / Desplegado en GitHub Pages (`horarios.servicioti.com.uy`)**
+**✅ Desplegado en GitHub Pages (`horarios.servicioti.com.uy`) — Verano 2026–2027 activo (`88/90` líneas verificadas, `8.278` salidas, `sw.js v1.1.0`)**
+`scripts/build_index_data.py` carga dinámicamente todas las líneas con `seasonStatus == "verified"` desde `servicioti-horarios-manager/data/seasons/verano-2026-2027/`.
 
 ## 📁 Archivos Clave
 `index.html`, `CNAME`, `js/data.js`, `js/app.js`, `css/styles.css`, `scripts/build_index_data.py`, `scripts/build_html.py`, `scripts/verify_index.py`
