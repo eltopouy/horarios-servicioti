@@ -800,15 +800,21 @@ for _l in lineas_master:
             for _dk in list(_l["urlsPorDia"].keys()):
                 _l["urlsPorDia"][_dk] = _canon_url(_l["urlsPorDia"][_dk])
 
-    # Limpiar postsRelacionados: remapear 301 y evitar duplicados exactos de URL
+    # Limpiar postsRelacionados: remapear 301, refrescar etiquetas Invierno -> Verano y evitar duplicados exactos de URL
     _seen_rel = set()
     _clean_rel = []
     for _pr in (_l.get("postsRelacionados") or []):
         _nu = _canon_url(_pr.get("url"))
         if _nu and _nu not in _seen_rel:
             _seen_rel.add(_nu)
-            _clean_rel.append({**_pr, "url": _nu})
+            _rt = re.sub(r"\s*[-–]?\s*\(?Invierno\s+202[46]\s*(?:Actualizado)?\)?", " (Verano 2026–2027)", str(_pr.get("titulo") or ""), flags=re.IGNORECASE) if "/p/" in str(_nu) else _pr.get("titulo")
+            _clean_rel.append({**_pr, "titulo": re.sub(r"\s{2,}", " ", str(_rt or "")).strip(), "url": _nu})
     _l["postsRelacionados"] = _clean_rel
+
+def _refresh_archive_title(title: str) -> str:
+    t = re.sub(r"\s*[-–]?\s*\(?Invierno\s+202[46]\s*(?:Actualizado)?\)?", " (Verano 2026–2027)", str(title or ""), flags=re.IGNORECASE)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
 
 _seen_arch = set()
 _clean_arch = []
@@ -816,7 +822,8 @@ for _ap in archivo_blogger_list:
     _nu = _canon_url(_ap.get("url"))
     if _nu and _nu not in _seen_arch:
         _seen_arch.add(_nu)
-        _clean_arch.append({**_ap, "url": _nu})
+        _title = _refresh_archive_title(_ap.get("titulo")) if "/p/" in str(_nu) else _ap.get("titulo")
+        _clean_arch.append({**_ap, "titulo": _title, "url": _nu})
 archivo_blogger_list = _clean_arch
 for _g in guias_maestras:
     _g["url"] = _canon_url(_g.get("url"))

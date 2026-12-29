@@ -47,6 +47,20 @@
       .trim();
   }
 
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(raw) {
+    const s = String(raw ?? '').trim();
+    return /^https?:\/\//i.test(s) ? escapeHtml(s) : '#';
+  }
+
   // Obtener hora y día actual en Montevideo (UTC-3)
   function getUruguayNow() {
     const now = new Date();
@@ -174,7 +188,7 @@
     };
 
     const stopsHtml = (l.localidades || []).slice(0, 7).map((loc) =>
-      `<button type="button" class="stop-chip" data-loc="${loc}" title="Filtrar líneas que pasan por ${loc}">📍 ${loc}</button>`
+      `<button type="button" class="stop-chip" data-loc="${escapeHtml(loc)}" title="Filtrar líneas que pasan por ${escapeHtml(loc)}">📍 ${escapeHtml(loc)}</button>`
     ).join('');
 
     const extraStopsCount = Math.max(0, (l.localidades || []).length - 7);
@@ -183,7 +197,7 @@
       : '';
 
     const novedadHtml = l.novedad
-      ? `<div class="lc-novedad">✨ ${l.novedad}</div>`
+      ? `<div class="lc-novedad">✨ ${escapeHtml(l.novedad)}</div>`
       : '';
 
     const relatedPosts = l.postsRelacionados || [];
@@ -192,7 +206,7 @@
           <summary>🔗 +${relatedPosts.length} guías y planillas específicas en el Blog</summary>
           <ul class="lc-related-list">
             ${relatedPosts.slice(0, 6).map((rp) =>
-              `<li><a href="${rp.url}" target="_blank" rel="noopener">📄 ${rp.titulo} ↗</a></li>`
+              `<li><a href="${safeUrl(rp.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(rp.titulo)} ↗</a></li>`
             ).join('')}
           </ul>
         </details>`
@@ -203,20 +217,20 @@
     const urlDom = (l.urlsPorDia && l.urlsPorDia.domingos) || l.url;
 
     return `
-      <article class="line-card" data-empresa="${l.empresa}" data-uid="${l.uid}">
+      <article class="line-card" data-empresa="${escapeHtml(l.empresa)}" data-uid="${escapeHtml(l.uid)}">
         <div class="lc-header">
           <div class="lc-id-group">
-            <a href="${l.url}" target="_blank" rel="noopener" class="lc-badge" title="Abrir horarios oficiales de Línea ${l.id} en ServicioTI.com.uy">${l.id}</a>
+            <a href="${safeUrl(l.url)}" target="_blank" rel="noopener" class="lc-badge" title="Abrir horarios oficiales de Línea ${escapeHtml(l.id)} en ServicioTI.com.uy">${escapeHtml(l.id)}</a>
             <div class="lc-title-wrap">
-              <h3><a href="${l.url}" target="_blank" rel="noopener">${l.nombre}</a></h3>
+              <h3><a href="${safeUrl(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.nombre)}</a></h3>
               <div class="lc-meta-tags">
-                <span class="lc-tag">${l.empresa}</span>
-                <span class="lc-tag">${l.corredor}</span>
-                <span class="lc-tag">${l.departamento}</span>
+                <span class="lc-tag">${escapeHtml(l.empresa)}</span>
+                <span class="lc-tag">${escapeHtml(l.corredor)}</span>
+                <span class="lc-tag">${escapeHtml(l.departamento)}</span>
               </div>
             </div>
           </div>
-          <button type="button" class="btn-fav ${isFav ? 'active' : ''}" data-fav="${l.uid}" aria-label="Guardar línea ${l.id} en favoritos" title="${isFav ? 'Quitar de favoritos' : 'Fijar en mis líneas favoritas'}">
+          <button type="button" class="btn-fav ${isFav ? 'active' : ''}" data-fav="${escapeHtml(l.uid)}" aria-label="Guardar línea ${escapeHtml(l.id)} en favoritos" title="${isFav ? 'Quitar de favoritos' : 'Fijar en mis líneas favoritas'}">
             ${isFav ? '⭐' : '☆'}
           </button>
         </div>
@@ -225,18 +239,18 @@
           ${novedadHtml}
 
           <!-- RADAR EN VIVO (TEASER QUE ENVÍA EL TRÁFICO A BLOGGER) -->
-          <a href="${l.url}" target="_blank" rel="noopener" class="lc-radar-box" title="Clic para consultar la tabla completa de horarios en ServicioTI.com.uy">
+          <a href="${safeUrl(l.url)}" target="_blank" rel="noopener" class="lc-radar-box" title="Clic para consultar la tabla completa de horarios en ServicioTI.com.uy">
             <div class="radar-top">
-              <span>📡 Radar Próximo Coche (${diaLabelMap[activeDia]})</span>
+              <span>📡 Radar Próximo Coche (${escapeHtml(diaLabelMap[activeDia])})</span>
               <span>${totalRestantes > 0 ? `+${totalRestantes} salidas hoy` : 'Ver grilla completa'}</span>
             </div>
             <div class="radar-times-grid">
               <div class="radar-dir-item">
-                <div class="radar-dir-label">➡️ Hacia ${l.destino}</div>
+                <div class="radar-dir-label">➡️ Hacia ${escapeHtml(l.destino)}</div>
                 ${formatCountdown(nextIda)}
               </div>
               <div class="radar-dir-item">
-                <div class="radar-dir-label">⬅️ Hacia ${l.origen}</div>
+                <div class="radar-dir-label">⬅️ Hacia ${escapeHtml(l.origen)}</div>
                 ${formatCountdown(nextVta)}
               </div>
             </div>
@@ -251,22 +265,22 @@
 
           <!-- ENLACES DIRECTOS POR DÍA HACIA BLOGGER -->
           <div class="lc-days-grid">
-            <a href="${urlHab}" target="_blank" rel="noopener" class="day-link-btn ${l.frecuencias.habiles === 0 ? 'zero' : ''}" title="Ver horarios Lunes a Viernes de Línea ${l.id} en ServicioTI.com.uy">
+            <a href="${safeUrl(urlHab)}" target="_blank" rel="noopener" class="day-link-btn ${l.frecuencias.habiles === 0 ? 'zero' : ''}" title="Ver horarios Lunes a Viernes de Línea ${escapeHtml(l.id)} en ServicioTI.com.uy">
               <span class="day-lbl">Lun a Vie</span>
               <span class="day-cnt">${l.frecuencias.habiles} sal. ↗</span>
             </a>
-            <a href="${urlSab}" target="_blank" rel="noopener" class="day-link-btn ${l.frecuencias.sabados === 0 ? 'zero' : ''}" title="Ver horarios Sábados de Línea ${l.id} en ServicioTI.com.uy">
+            <a href="${safeUrl(urlSab)}" target="_blank" rel="noopener" class="day-link-btn ${l.frecuencias.sabados === 0 ? 'zero' : ''}" title="Ver horarios Sábados de Línea ${escapeHtml(l.id)} en ServicioTI.com.uy">
               <span class="day-lbl">Sábados</span>
               <span class="day-cnt">${l.frecuencias.sabados} sal. ↗</span>
             </a>
-            <a href="${urlDom}" target="_blank" rel="noopener" class="day-link-btn ${l.frecuencias.domingos === 0 ? 'zero' : ''}" title="Ver horarios Domingos y Feriados de Línea ${l.id} en ServicioTI.com.uy">
+            <a href="${safeUrl(urlDom)}" target="_blank" rel="noopener" class="day-link-btn ${l.frecuencias.domingos === 0 ? 'zero' : ''}" title="Ver horarios Domingos y Feriados de Línea ${escapeHtml(l.id)} en ServicioTI.com.uy">
               <span class="day-lbl">Domingos</span>
               <span class="day-cnt">${l.frecuencias.domingos} sal. ↗</span>
             </a>
           </div>
 
           <!-- BOTÓN PRINCIPAL DE CONSULTA EN BLOGGER -->
-          <a href="${l.url}" target="_blank" rel="noopener" class="lc-cta-main">
+          <a href="${safeUrl(l.url)}" target="_blank" rel="noopener" class="lc-cta-main">
             <span>📖 Consultar Horarios Completos en ServicioTI.com.uy</span>
             <span>↗</span>
           </a>
@@ -394,10 +408,10 @@
     }
 
     archiveGrid.innerHTML = items.map((p) => `
-      <a href="${p.url}" target="_blank" rel="noopener" class="archive-item" title="Abrir artículo oficial en ServicioTI.com.uy">
-        <div class="archive-title">📄 ${p.titulo}</div>
+      <a href="${safeUrl(p.url)}" target="_blank" rel="noopener" class="archive-item" title="Abrir artículo oficial en ServicioTI.com.uy">
+        <div class="archive-title">📄 ${escapeHtml(p.titulo)}</div>
         <div class="archive-meta">
-          <span>${(p.lineas && p.lineas.length) ? 'Líneas: ' + p.lineas.slice(0, 6).join(', ') : p.categoria}</span>
+          <span>${(p.lineas && p.lineas.length) ? 'Líneas: ' + escapeHtml(p.lineas.slice(0, 6).join(', ')) : escapeHtml(p.categoria)}</span>
           <span class="archive-cta">Leer en el Blog ↗</span>
         </div>
       </a>
@@ -434,7 +448,7 @@
 
     if (origSel && destSel && DATA.localidades) {
       const opts = DATA.localidades.map((loc) =>
-        `<option value="${loc.nombre}">${loc.nombre} (${loc.cantidadLineas} lín.)</option>`
+        `<option value="${escapeHtml(loc.nombre)}">${escapeHtml(loc.nombre)} (${loc.cantidadLineas} lín.)</option>`
       ).join('');
       origSel.innerHTML = `<option value="">📍 Desde cualquier origen (Ej: Montevideo, El Pinar...)</option>` + opts;
       destSel.innerHTML = `<option value="">🏁 Hacia cualquier destino (Ej: Parque del Plata, Pando...)</option>` + opts;
@@ -469,7 +483,7 @@
     if (corSel && DATA.lineas) {
       const corridors = Array.from(new Set(DATA.lineas.map((l) => l.corredor))).sort();
       corSel.innerHTML = `<option value="ALL">🛣️ Todos los Corredores (${corridors.length})</option>` +
-        corridors.map((c) => `<option value="${c}">${c}</option>`).join('');
+        corridors.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       corSel.addEventListener('change', (e) => {
         state.corredor = e.target.value;
         filterAndRenderLines();
@@ -512,11 +526,14 @@
     recognition.lang = 'es-UY';
     recognition.interimResults = false;
 
+    const origMicLabel = voiceBtn.textContent || '🎤';
     voiceBtn.addEventListener('click', () => {
       try {
         voiceBtn.textContent = '🎙️';
         recognition.start();
-      } catch (e) {}
+      } catch (e) {
+        voiceBtn.textContent = origMicLabel;
+      }
     });
 
     recognition.onresult = (event) => {
@@ -525,6 +542,8 @@
       state.query = transcript;
       filterAndRenderLines();
     };
+    recognition.onend = () => { voiceBtn.textContent = origMicLabel; };
+    recognition.onerror = () => { voiceBtn.textContent = origMicLabel; };
   }
 
   function initEvents() {
@@ -678,10 +697,44 @@
     initEvents();
     filterAndRenderLines();
 
-    // Actualizar el radar en vivo cada 20 segundos
+    // Actualizar solo el radar en vivo sin destruir el DOM (mantiene <details>, foco y scroll)
+    const linesByUid = new Map((DATA.lineas || []).map((l) => [l.uid, l]));
+    function refreshRadarCountdowns() {
+      if (document.hidden) return;
+      const uNow = getUruguayNow();
+      const activeDia = state.diaRadar === 'AUTO' ? uNow.diaTipo : state.diaRadar;
+      const diaLabelMap = {
+        habiles: 'Lunes a Viernes',
+        sabados: 'Sábados',
+        domingos: 'Domingos y Feriados'
+      };
+      document.querySelectorAll('#linesGrid .line-card[data-uid]').forEach((card) => {
+        const l = linesByUid.get(card.dataset.uid);
+        const box = card.querySelector('.lc-radar-box');
+        if (!l || !box) return;
+        const salidasDia = (l.salidas && l.salidas[activeDia]) ? l.salidas[activeDia] : { ida: [], vuelta: [] };
+        const nextIda = computeNextDeparture(salidasDia.ida, uNow.minutesOfDay);
+        const nextVta = computeNextDeparture(salidasDia.vuelta, uNow.minutesOfDay);
+        const totalRestantes = nextIda.remaining + nextVta.remaining;
+        const topSpans = box.querySelectorAll('.radar-top span');
+        if (topSpans[0]) topSpans[0].textContent = `📡 Radar Próximo Coche (${diaLabelMap[activeDia]})`;
+        if (topSpans[1]) topSpans[1].textContent = totalRestantes > 0 ? `+${totalRestantes} salidas hoy` : 'Ver grilla completa';
+        const dirItems = box.querySelectorAll('.radar-dir-item');
+        if (dirItems[0]) {
+          const tEl = dirItems[0].querySelector('.radar-next-time');
+          if (tEl) tEl.outerHTML = formatCountdown(nextIda);
+        }
+        if (dirItems[1]) {
+          const tEl = dirItems[1].querySelector('.radar-next-time');
+          if (tEl) tEl.outerHTML = formatCountdown(nextVta);
+        }
+      });
+    }
+
     setInterval(() => {
+      if (document.hidden) return;
       updateClockUI();
-      filterAndRenderLines();
+      refreshRadarCountdowns();
     }, 20000);
 
     // Registrar Service Worker para PWA
