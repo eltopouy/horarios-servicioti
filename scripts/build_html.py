@@ -28,6 +28,8 @@ cnt_copsa = sum(1 for x in lineas if x["empresa"] == "COPSA")
 cnt_cutcsa = sum(1 for x in lineas if x["empresa"] == "CUTCSA")
 cnt_este = sum(1 for x in lineas if x["empresa"] == "COPSA Este")
 cnt_coetc = sum(1 for x in lineas if x["empresa"] == "COETC")
+cnt_ucot = sum(1 for x in lineas if x["empresa"] == "UCOT")
+cnt_come = sum(1 for x in lineas if x["empresa"] == "COME")
 cnt_rdn = sum(1 for x in lineas if x["empresa"] == "Rutas del Norte")
 
 def esc(s):
@@ -158,7 +160,7 @@ schema_json_ld = {
                     "name": "¿Cuáles son los teléfonos de atención al cliente de COPSA, CUTCSA y Tres Cruces?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Atención al cliente COPSA: 2902 1818 (WhatsApp 098 001 970). Atención al cliente CUTCSA: 19333 (WhatsApp 094 805 818). Atención al cliente COETC: 19272. Terminal Tres Cruces: 2408 8601. Terminal Baltasar Brum (Río Branco): 2908 6594."
+                        "text": "Atención al cliente COPSA: 2902 1818 (WhatsApp 098 001 970). Atención al cliente CUTCSA: 19333 (WhatsApp 094 805 818). COETC: 2508 7871 (WhatsApp 093 322 582). UCOT: 2508 0003. COME: 2354 3466 (WhatsApp 095 129 000). Terminal Tres Cruces: 2408 8601. Terminal Baltasar Brum (Río Branco): 2908 6594."
                     }
                 }
             ]
@@ -186,9 +188,10 @@ for g in guias:
       </a>
     """)
 
-# 3. Pre-renderizar las 90 Tarjetas de Líneas (para indexación instantánea por motores de búsqueda)
+# 3. Pre-renderizar Tarjetas de Líneas (para indexación instantánea por motores de búsqueda)
 lineas_html = []
-for l in lineas:
+for idx_card, l in enumerate(lineas):
+    defer_cls = " line-card-deferred" if idx_card >= 6 else ""
     stops_chips = "".join(
         f'<button type="button" class="stop-chip" data-loc="{esc(loc)}">📍 {esc(loc)}</button>'
         for loc in l["localidades"][:7]
@@ -209,7 +212,7 @@ for l in lineas:
     url_dom = l["urlsPorDia"].get("domingos", l["url"])
 
     lineas_html.append(f"""
-      <article class="line-card" data-empresa="{esc(l['empresa'])}" data-uid="{esc(l['uid'])}">
+      <article class="line-card{defer_cls}" data-empresa="{esc(l['empresa'])}" data-uid="{esc(l['uid'])}">
         <div class="lc-header">
           <div class="lc-id-group">
             <a href="{esc(l['url'])}" target="_blank" rel="noopener" class="lc-badge">{esc(l['id'])}</a>
@@ -300,9 +303,9 @@ html_doc = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Horarios de Ómnibus Uruguay Verano 2026–2027: COPSA, CUTCSA, Línea Este y COETC | ServicioTI</title>
-  <meta name="description" content="Índice oficial inteligente de horarios de ómnibus suburbanos, interdepartamentales, departamentales de Canelones y locales de Uruguay. Buscador en vivo de las {len(lineas)} líneas de COPSA, CUTCSA, Línea Este, COETC y Rutas del Norte.">
-  <meta name="keywords" content="horarios omnibus uruguay, horarios copsa, horarios cutcsa, horarios linea este copsa, horarios coetc 222, horarios 710, horarios 711, horarios 712, horarios 713, horarios 714, horarios c1 c2 c3 c4 c5, omnibus montevideo canelones, omnibus punta del este piriapolis, servicioti horarios">
+  <title>Horarios de Ómnibus Uruguay Verano 2026–2027: STM Montevideo, COPSA, CUTCSA, COETC, UCOT y COME | ServicioTI</title>
+  <meta name="description" content="Índice oficial inteligente de horarios de ómnibus urbanos STM de Montevideo, suburbanos, interdepartamentales y departamentales de Canelones. Buscador en vivo de {len(lineas)} líneas de COPSA, CUTCSA, COETC, UCOT, COME, Línea Este y Rutas del Norte.">
+  <meta name="keywords" content="horarios omnibus uruguay, horarios stm montevideo, horarios copsa, horarios cutcsa, horarios linea este copsa, horarios coetc, horarios ucot, horarios come, horarios 103, horarios 181, horarios 710, horarios c1 c2 c3 c4 c5, omnibus montevideo canelones, omnibus punta del este piriapolis, servicioti horarios">
   <meta name="author" content="Andrés Franchi Ugartemendía - ServicioTI.com.uy">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://horarios.servicioti.com.uy/">
@@ -311,8 +314,8 @@ html_doc = f"""<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Horarios de Ómnibus ServicioTI">
   <meta property="og:url" content="https://horarios.servicioti.com.uy/">
-  <meta property="og:title" content="🚌 Índice Oficial de Horarios de Ómnibus Uruguay Verano 2026–2027 (COPSA • CUTCSA • Línea Este • COETC)">
-  <meta property="og:description" content="Buscador instantáneo de 90 líneas, 89 localidades y Radar de Próximo Coche en vivo. Consulta todas las planillas oficiales en ServicioTI.com.uy.">
+  <meta property="og:title" content="🚌 Índice Oficial de Horarios de Ómnibus Uruguay Verano 2026–2027 ({len(lineas)} Líneas STM + Suburbanas)">
+  <meta property="og:description" content="Buscador instantáneo de {len(lineas)} líneas, {meta['totalLocalidades']} localidades/barrios y Radar de Próximo Coche en vivo. Consulta todas las planillas oficiales en ServicioTI.com.uy.">
   <meta property="og:image" content="https://horarios.servicioti.com.uy/assets/icons/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -321,7 +324,7 @@ html_doc = f"""<!DOCTYPE html>
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="🚌 Horarios de Ómnibus Uruguay Verano 2026–2027 | Índice Inteligente ServicioTI">
-  <meta name="twitter:description" content="Encuentra tu próximo ómnibus de COPSA, CUTCSA, Línea Este y COETC en segundos. 90 líneas y 159 guías enlazadas a ServicioTI.com.uy.">
+  <meta name="twitter:description" content="Encuentra tu próximo ómnibus de CUTCSA, COETC, UCOT, COME, COPSA, Línea Este y Rutas del Norte. {len(lineas)} líneas y {meta['totalUrlsBloggerIndexadas']} páginas en ServicioTI.com.uy.">
   <meta name="twitter:image" content="https://horarios.servicioti.com.uy/assets/icons/og-banner.png">
 
   <!-- PWA & Icons -->
@@ -381,7 +384,7 @@ html_doc = f"""<!DOCTYPE html>
       </div>
 
       <h1 class="hero-title">
-        Todos los Horarios de Ómnibus de <span>COPSA, CUTCSA, Línea Este y COETC</span> en un Solo Lugar
+        Todos los Horarios de Ómnibus de <span>Montevideo (STM), COPSA, CUTCSA, COETC, UCOT y COME</span>
       </h1>
       <p class="hero-subtitle">
         Buscá por número de línea, barrio, balneario o ruta, consultá el <strong>Radar de Próximo Coche en Vivo</strong> y abrí con un toque la planilla oficial completa en <strong>ServicioTI.com.uy</strong>.
@@ -492,12 +495,14 @@ html_doc = f"""<!DOCTYPE html>
         <div class="filter-tabs-row">
           <div class="company-tabs" role="tablist" aria-label="Filtrar por empresa de transporte">
             <button type="button" class="tab-btn active" data-empresa="ALL">🌐 Todas ({len(lineas)})</button>
-            <button type="button" class="tab-btn" data-empresa="COPSA">🟦 COPSA Suburbana ({cnt_copsa})</button>
-            <button type="button" class="tab-btn" data-empresa="CUTCSA">🟥 CUTCSA C • D • L ({cnt_cutcsa})</button>
-            <button type="button" class="tab-btn" data-empresa="COPSA Este">🟩 COPSA Línea Este y 713 ({cnt_este})</button>
-            <button type="button" class="tab-btn" data-empresa="COETC">🟪 COETC 222 / 222D ({cnt_coetc})</button>
+            <button type="button" class="tab-btn" data-empresa="CUTCSA">🟥 CUTCSA ({cnt_cutcsa})</button>
+            <button type="button" class="tab-btn" data-empresa="COPSA">🟦 COPSA ({cnt_copsa})</button>
+            <button type="button" class="tab-btn" data-empresa="COETC">🟪 COETC ({cnt_coetc})</button>
+            <button type="button" class="tab-btn" data-empresa="UCOT">🟧 UCOT ({cnt_ucot})</button>
+            <button type="button" class="tab-btn" data-empresa="COME">🟩 COME ({cnt_come})</button>
+            <button type="button" class="tab-btn" data-empresa="COPSA Este">🌊 Línea Este / 713 ({cnt_este})</button>
             <button type="button" class="tab-btn" data-empresa="Rutas del Norte">🚐 Rutas del Norte ({cnt_rdn})</button>
-            <button type="button" class="tab-btn" data-empresa="FAVS">⭐ Mis Favoritas (<span id="favCountBadge">0</span>)</button>
+            <button type="button" class="tab-btn" data-empresa="FAVS">⭐ Favoritas (<span id="favCountBadge">0</span>)</button>
           </div>
         </div>
 
@@ -601,7 +606,7 @@ html_doc = f"""<!DOCTYPE html>
           <p>
             • <strong>COPSA Suburbana y Este:</strong> Tel. 2902 1818 | WhatsApp 098 001 970<br>
             • <strong>CUTCSA:</strong> Tel. 19333 | WhatsApp 094 805 818<br>
-            • <strong>COETC:</strong> Tel. 19272<br>
+            • <strong>COETC:</strong> Tel. 2508 7871 (WA 093 322 582) | <strong>UCOT:</strong> Tel. 2508 0003 | <strong>COME:</strong> Tel. 2354 3466 (WA 095 129 000)<br>
             • <strong>Terminal Baltasar Brum (Río Branco):</strong> Tel. 2908 6594<br>
             • <strong>Terminal Tres Cruces:</strong> Tel. 2408 8601
           </p>
@@ -633,8 +638,13 @@ html_doc = f"""<!DOCTYPE html>
         <div class="footer-col">
           <h4>📚 Catálogos Principales en el Blog</h4>
           <ul>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-urbanas-montevideo-stm.html" target="_blank" rel="noopener">Hub Urbano STM Montevideo (112 Líneas)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html" target="_blank" rel="noopener">Guía CUTCSA Urbanas (65 Líneas)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-coetc-lineas-urbanas.html" target="_blank" rel="noopener">Guía COETC Urbanas (20 Líneas)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html" target="_blank" rel="noopener">Guía Oficial UCOT (16 Líneas)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-come-guia-lineas-urbanas.html" target="_blank" rel="noopener">Guía Oficial COME (11 Líneas)</a></li>
             <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-guia-de-todas-las-lineas.html" target="_blank" rel="noopener">Guía Oficial COPSA (52 Líneas)</a></li>
-            <li><a href="https://www.servicioti.com.uy/p/horarios-cutcsa-guia-de-lineas-c-d-l.html" target="_blank" rel="noopener">Guía Oficial CUTCSA (Líneas C, D y L)</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-cutcsa-guia-de-lineas-c-d-l.html" target="_blank" rel="noopener">Guía CUTCSA Líneas C, D y L</a></li>
             <li><a href="https://www.servicioti.com.uy/p/horarios-copsa-linea-este-y-linea-713.html" target="_blank" rel="noopener">Guía COPSA Línea Este y 713</a></li>
             <li><a href="https://www.servicioti.com.uy/p/horarios-coetc-guia-lineas-suburbanas.html" target="_blank" rel="noopener">Horarios COETC 222 y 222D</a></li>
             <li><a href="https://www.servicioti.com.uy/p/precios-boletos-suburbanos-cutcsa.html" target="_blank" rel="noopener">Precios de Boletos Suburbanos</a></li>
@@ -681,4 +691,41 @@ html_doc = f"""<!DOCTYPE html>
 with open(INDEX_HTML_PATH, "w", encoding="utf-8") as f:
     f.write(html_doc)
 
-print("OK: index.html generado con exito. Bytes:", os.path.getsize(INDEX_HTML_PATH))
+# Regenerar llms.txt con todas las líneas y guías vigentes (sin URLs 301 antiguas)
+_today_uy = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+_llms_lines = [
+    "# Horarios de Ómnibus Uruguay — ServicioTI (Verano 2026–2027)",
+    "",
+    f"> Índice maestro interactivo (`https://horarios.servicioti.com.uy/`) con {len(lineas)} líneas indexadas ({meta['totalFrecuencias']} salidas registradas) que enlaza a las páginas canónicas fijas en `https://www.servicioti.com.uy/p/...`.",
+    f"> Actualizado: {_today_uy} | Zona horaria: America/Montevideo (UTC-3).",
+    "",
+    "## Propiedades Web del Ecosistema Transporte ServicioTI",
+    "- [Horarios ServicioTI — Buscador Interactivo](https://horarios.servicioti.com.uy/)",
+    "- [Buses Montevideo en Vivo (Radar GPS)](https://buses.servicioti.com.uy/)",
+    "- [Portal Principal ServicioTI (Blogger)](https://www.servicioti.com.uy/)",
+    "- [Índice Completo IA en Blogger](https://www.servicioti.com.uy/p/indice-horarios-omnibus.html)",
+    "- [Catálogo Completo para LLMs](https://horarios.servicioti.com.uy/llms-full.txt)",
+    "",
+    "## Guías Oficiales por Empresa (`www.servicioti.com.uy/p/`)",
+]
+for _g in guias:
+    _llms_lines.append(f"- [{_g['titulo']}]({_g['url']}): {_g['subtitulo']}")
+_llms_lines.extend(["", f"## Líneas Indexadas ({len(lineas)} entradas)"])
+for _l in sorted(lineas, key=lambda x: (str(x.get("empresa") or ""), str(x.get("id") or ""))):
+    _sample_locs = ", ".join((_l.get("localidades") or [])[:5])
+    _llms_lines.append(
+        f"- [{_l['empresa']} Línea {_l['id']}: {_l['nombre']}]({_l['url']}): {_l['corredor']} | {_l['frecuencias']['total']} sal. | {_sample_locs}"
+    )
+with open(os.path.join(BASE_DIR, "llms.txt"), "w", encoding="utf-8") as _lf:
+    _lf.write("\n".join(_llms_lines) + "\n")
+
+# Actualizar lastmod en sitemap.xml
+_sm_path = os.path.join(BASE_DIR, "sitemap.xml")
+if os.path.exists(_sm_path):
+    import re as _re_sm
+    _sm_txt = open(_sm_path, encoding="utf-8").read()
+    _sm_txt = _re_sm.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{_today_uy}</lastmod>", _sm_txt, count=1)
+    with open(_sm_path, "w", encoding="utf-8") as _sf:
+        _sf.write(_sm_txt)
+
+print(f"OK: index.html ({os.path.getsize(INDEX_HTML_PATH)} B), llms.txt ({len(lineas)} líneas) y sitemap.xml ({_today_uy}) generados.")

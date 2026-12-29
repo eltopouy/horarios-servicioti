@@ -45,6 +45,16 @@
   --rdn-badge-bg: #0f766e;
   --rdn-badge-text: #ffffff;
 
+  --ucot-primary: #b45309;
+  --ucot-bg: #fffbeb;
+  --ucot-badge-bg: #d97706;
+  --ucot-badge-text: #0f172a;
+
+  --come-primary: #15803d;
+  --come-bg: #f0fdf4;
+  --come-badge-bg: #15803d;
+  --come-badge-text: #ffffff;
+
   --live-green: #16a34a;
   --live-green-bg: #dcfce7;
   --live-amber: #d97706;
@@ -74,6 +84,8 @@
   --este-bg: rgba(4, 120, 87, 0.18);
   --coetc-bg: rgba(109, 40, 217, 0.18);
   --rdn-bg: rgba(15, 118, 110, 0.2);
+  --ucot-bg: rgba(217, 119, 6, 0.2);
+  --come-bg: rgba(21, 128, 61, 0.2);
 
   --live-green-bg: rgba(22, 163, 74, 0.2);
   --live-amber-bg: rgba(217, 119, 6, 0.2);
@@ -737,6 +749,21 @@ a {
   border-color: var(--coetc-primary);
 }
 
+.tab-btn[data-empresa="UCOT"].active {
+  background: var(--ucot-primary);
+  border-color: var(--ucot-primary);
+}
+
+.tab-btn[data-empresa="COME"].active {
+  background: var(--come-primary);
+  border-color: var(--come-primary);
+}
+
+.tab-btn[data-empresa="Rutas del Norte"].active {
+  background: var(--rdn-primary);
+  border-color: var(--rdn-primary);
+}
+
 .secondary-filters-row {
   display: flex;
   align-items: center;
@@ -819,6 +846,19 @@ a {
   border-color: var(--rdn-primary);
 }
 
+.line-card[data-empresa="UCOT"]:hover {
+  border-color: var(--ucot-primary);
+}
+
+.line-card[data-empresa="COME"]:hover {
+  border-color: var(--come-primary);
+}
+
+.line-card-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 380px;
+}
+
 /* CABECERA DE TARJETA */
 .lc-header {
   padding: 15px 18px;
@@ -844,6 +884,14 @@ a {
 
 .line-card[data-empresa="Rutas del Norte"] .lc-header {
   background: var(--rdn-bg);
+}
+
+.line-card[data-empresa="UCOT"] .lc-header {
+  background: var(--ucot-bg);
+}
+
+.line-card[data-empresa="COME"] .lc-header {
+  background: var(--come-bg);
 }
 
 .lc-id-group {
@@ -885,6 +933,16 @@ a {
 .line-card[data-empresa="Rutas del Norte"] .lc-badge {
   background: var(--rdn-badge-bg);
   color: var(--rdn-badge-text);
+}
+
+.line-card[data-empresa="UCOT"] .lc-badge {
+  background: var(--ucot-badge-bg);
+  color: var(--ucot-badge-text);
+}
+
+.line-card[data-empresa="COME"] .lc-badge {
+  background: var(--come-badge-bg);
+  color: var(--come-badge-text);
 }
 
 .lc-title-wrap {

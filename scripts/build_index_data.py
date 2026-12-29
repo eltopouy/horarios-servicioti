@@ -725,6 +725,56 @@ guias_maestras = [
         "icono": "🟡",
         "color": "#a16207",
         "url": "https://www.servicioti.com.uy/p/horarios-satt-canelones.html"
+    },
+    {
+        "id": "guia-stm-urbanas-pagina",
+        "titulo": "Hub Urbano STM Montevideo (112 Líneas)",
+        "subtitulo": "Índice completo de ómnibus urbanos regulares de Montevideo: CUTCSA, COETC, UCOT y COME",
+        "empresa": "STM Urbano",
+        "badge": "Montevideo STM",
+        "icono": "🏙️",
+        "color": "#0284c7",
+        "url": "https://www.servicioti.com.uy/p/horarios-urbanas-montevideo-stm.html"
+    },
+    {
+        "id": "guia-cutcsa-urbanas-pagina",
+        "titulo": "Guía CUTCSA Líneas Urbanas (65 Líneas)",
+        "subtitulo": "Recorridos, frecuencias hábiles, sábados y domingos de las líneas urbanas, eléctricas y G de CUTCSA",
+        "empresa": "CUTCSA",
+        "badge": "Urbano STM",
+        "icono": "🟥",
+        "color": "#d9232e",
+        "url": "https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html"
+    },
+    {
+        "id": "guia-coetc-urbanas-pagina",
+        "titulo": "Guía COETC Líneas Urbanas (20 Líneas)",
+        "subtitulo": "Líneas urbanas, locales y diferenciales de COETC: 2, 76, 402–495, D9 y locales L",
+        "empresa": "COETC",
+        "badge": "Urbano STM",
+        "icono": "🟪",
+        "color": "#6d28d9",
+        "url": "https://www.servicioti.com.uy/p/horarios-coetc-lineas-urbanas.html"
+    },
+    {
+        "id": "guia-ucot-pagina",
+        "titulo": "Guía Oficial UCOT (16 Líneas Urbanas)",
+        "subtitulo": "Líneas 17, 71, 79, 300, 306, 316, 328, 329, 330, 370, 396 y locales L12, L13, L31–L33",
+        "empresa": "UCOT",
+        "badge": "Urbano STM",
+        "icono": "🟧",
+        "color": "#b45309",
+        "url": "https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html"
+    },
+    {
+        "id": "guia-come-pagina",
+        "titulo": "Guía Oficial COME (11 Líneas Urbanas)",
+        "subtitulo": "Líneas 505, 522, 524, 526, 538, 546, 582, D11 y locales L24, L25, L38",
+        "empresa": "COME",
+        "badge": "Urbano STM",
+        "icono": "🟩",
+        "color": "#15803d",
+        "url": "https://www.servicioti.com.uy/p/horarios-come-guia-lineas-urbanas.html"
     }
 ]
 
@@ -820,6 +870,81 @@ if os.path.isdir(_rdn_dir):
                 {"titulo": "Guía Oficial Rutas del Norte Canelones", "url": f"{_BLOG_BASE}/p/horarios-rutas-del-norte.html", "diaTipo": "general"},
             ],
             "destacada": _rid in ("R10", "R11", "R20"),
+        })
+        _existing_uids.add(_uid)
+
+# Superponer líneas urbanas STM verificadas (CUTCSA, COETC, UCOT, COME) desde verano-2026-2027
+_reg_early = json.load(open(_registry_json, encoding="utf-8")) if os.path.exists(_registry_json) else {}
+_early_canon = {}
+for _entry in (_reg_early.get("lines") or {}).values():
+    if _entry.get("pageId"):
+        _op = str(_entry.get("empresa") or "").strip().lower()
+        _lid_e = str(_entry.get("lineId") or "").strip().upper()
+        _early_canon[(_op, _lid_e)] = (_entry.get("liveUrl") or _entry.get("targetUrl") or "").strip()
+
+_URBAN_GUIDE_FALLBACK = {
+    "CUTCSA": f"{_BLOG_BASE}/p/horarios-cutcsa-lineas-urbanas.html",
+    "COETC": f"{_BLOG_BASE}/p/horarios-coetc-lineas-urbanas.html",
+    "UCOT": f"{_BLOG_BASE}/p/horarios-ucot-guia-lineas-urbanas.html",
+    "COME": f"{_BLOG_BASE}/p/horarios-come-guia-lineas-urbanas.html",
+}
+
+for _emp_dir, _emp_name in (("cutcsa", "CUTCSA"), ("coetc", "COETC"), ("ucot", "UCOT"), ("come", "COME")):
+    _ed = os.path.join(_verano_dir, _emp_dir)
+    if not os.path.isdir(_ed):
+        continue
+    for _fn in sorted(os.listdir(_ed)):
+        if not _fn.endswith(".json"):
+            continue
+        _d = json.load(open(os.path.join(_ed, _fn), encoding="utf-8"))
+        if _d.get("seasonStatus") != "verified":
+            continue
+        _lid_u = str(_d.get("id") or "").strip()
+        _lid_up = _lid_u.upper()
+        _uid = f"{_emp_name}-{_lid_up}"
+        if _uid in _existing_uids:
+            continue
+        _ps = {
+            _dt: {"ida": _plain_times(_d["salidas"][_dt]["ida"]), "vuelta": _plain_times(_d["salidas"][_dt]["vuelta"])}
+            for _dt in ("habiles", "sabados", "domingos")
+        }
+        _pf = {_dt: len(_ps[_dt]["ida"]) + len(_ps[_dt]["vuelta"]) for _dt in ("habiles", "sabados", "domingos")}
+        _pf["total"] = _pf["habiles"] + _pf["sabados"] + _pf["domingos"]
+        _guide_url = _URBAN_GUIDE_FALLBACK[_emp_name]
+        _has_page = (_emp_name.lower(), _lid_up) in _early_canon
+        _url = _early_canon.get((_emp_name.lower(), _lid_up)) or _guide_url
+        _orig = _d.get("origen") or "Montevideo"
+        _dest = _d.get("destino") or _orig
+        _nombre = _d.get("nombre") or f"{_orig} - {_dest}"
+        _ver_at = str(_d.get("lastVerifiedAt") or "2026-12-29")
+        _rel = [
+            {"titulo": f"Hub Urbano STM Montevideo (112 Líneas)", "url": f"{_BLOG_BASE}/p/horarios-urbanas-montevideo-stm.html", "diaTipo": "general"},
+            {"titulo": f"Guía {_emp_name} Líneas Urbanas", "url": _guide_url, "diaTipo": "general"},
+        ]
+        lineas_master.append({
+            "uid": _uid,
+            "id": _lid_u,
+            "codigoCorto": _lid_u,
+            "empresa": _emp_name,
+            "nombre": _nombre,
+            "nombreCompleto": f"{_emp_name} Línea {_lid_u}: {_nombre}",
+            "corredor": _d.get("corredor") or "Urbana Montevideo",
+            "corredorCodigo": f"{_emp_name}-URB",
+            "tipo": _d.get("tipo") or "Urbana",
+            "departamento": "Montevideo",
+            "origen": _orig,
+            "destino": _dest,
+            "tituloIda": _d.get("idaLabel") or f"{_orig} → {_dest}",
+            "tituloVuelta": _d.get("vueltaLabel") or f"{_dest} → {_orig}",
+            "localidades": _d.get("localidades") or [_orig, _dest],
+            "url": _url,
+            "paginaPropia": _has_page,
+            "urlsPorDia": {"habiles": _url, "sabados": _url, "domingos": _url},
+            "frecuencias": _pf,
+            "salidas": _ps,
+            "novedad": "" if _has_page else f"Datos oficiales STM ({_ver_at}) · Enlace temporal a guía {_emp_name}",
+            "postsRelacionados": _rel,
+            "destacada": _lid_u in ("103", "181", "183", "124", "125", "127", "130", "143", "149", "405", "409", "427", "468", "494", "300", "306", "370", "522", "546", "582"),
         })
         _existing_uids.add(_uid)
 

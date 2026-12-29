@@ -174,7 +174,7 @@
   }
 
   // Construir el HTML de una tarjeta de línea (100% enlaces directos a Blogger)
-  function renderLineCardHTML(l, uNow, activeDia) {
+  function renderLineCardHTML(l, uNow, activeDia, idx) {
     const isFav = state.favs.includes(l.uid);
     const salidasDia = (l.salidas && l.salidas[activeDia]) ? l.salidas[activeDia] : { ida: [], vuelta: [] };
     const nextIda = computeNextDeparture(salidasDia.ida, uNow.minutesOfDay);
@@ -216,8 +216,9 @@
     const urlSab = (l.urlsPorDia && l.urlsPorDia.sabados) || l.url;
     const urlDom = (l.urlsPorDia && l.urlsPorDia.domingos) || l.url;
 
+    const deferClass = idx >= 6 ? ' line-card-deferred' : '';
     return `
-      <article class="line-card" data-empresa="${escapeHtml(l.empresa)}" data-uid="${escapeHtml(l.uid)}">
+      <article class="line-card${deferClass}" data-empresa="${escapeHtml(l.empresa)}" data-uid="${escapeHtml(l.uid)}">
         <div class="lc-header">
           <div class="lc-id-group">
             <a href="${safeUrl(l.url)}" target="_blank" rel="noopener" class="lc-badge" title="Abrir horarios oficiales de Línea ${escapeHtml(l.id)} en ServicioTI.com.uy">${escapeHtml(l.id)}</a>
@@ -385,7 +386,7 @@
       return;
     }
 
-    grid.innerHTML = filtered.map((l) => renderLineCardHTML(l, uNow, activeDia)).join('');
+    grid.innerHTML = filtered.map((l, idx) => renderLineCardHTML(l, uNow, activeDia, idx)).join('');
   }
 
   function filterArchiveList() {

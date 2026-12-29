@@ -8,7 +8,7 @@
 Transporte / SEO Hub / Progressive Web App (PWA) / Blogger Traffic Funnel
 
 ## 📋 Descripción
-Aplicación web profesional e índice maestro interactivo alojado en `horarios.servicioti.com.uy` (GitHub Pages) que indexa el 100% de los horarios de ómnibus de COPSA (52 líneas), CUTCSA (34 líneas C, D y L), COPSA Línea Este y 713 (2 líneas), COETC (222 y 222D), tarifas y 68 publicaciones especiales alojadas en Blogger (`www.servicioti.com.uy`). Todo el tráfico de consulta horaria se redirige a las publicaciones originales de Blogger.
+Aplicación web profesional e índice maestro interactivo alojado en `horarios.servicioti.com.uy` (GitHub Pages) que indexa el 100% de los horarios de ómnibus **urbanos STM de Montevideo (`112` líneas)** y suburbanos/departamentales/interdepartamentales (`COPSA`, `CUTCSA`, `COPSA Este`, `COETC`, `UCOT`, `COME` y `Rutas del Norte`, **`210` entradas** y **`36.300` salidas registradas**). Todo el tráfico de consulta horaria se redirige a las páginas canónicas `/p/...` de Blogger (`www.servicioti.com.uy`), usando fallback temporal a la guía de empresa mientras se completa el despliegue por lotes.
 
 ## 🛠️ Tecnologías
 - HTML5 Semántico Pre-Renderizado (Static SEO SSR)
@@ -19,8 +19,8 @@ Aplicación web profesional e índice maestro interactivo alojado en `horarios.s
 - Python 3 (Compiladores `build_index_data.py`, `build_html.py`, `verify_index.py`)
 
 ## ✅ Estado
-**✅ Desplegado en GitHub Pages (`horarios.servicioti.com.uy`) — Verano 2026–2027 activo (`88/90` líneas verificadas, `8.278` salidas, `sw.js v1.1.0`)**
-`scripts/build_index_data.py` carga dinámicamente todas las líneas con `seasonStatus == "verified"` desde `servicioti-horarios-manager/data/seasons/verano-2026-2027/`.
+**✅ Verano 2026–2027 integrado con STM Urbano completo (`210` líneas, `13` guías maestras, `176` localidades/barrios, `36.300` salidas, `sw.js v1.2.0`, `content-visibility: auto` en tarjetas fuera de pantalla)**
+`scripts/build_index_data.py` carga dinámicamente todas las líneas con `seasonStatus == "verified"` desde `servicioti-horarios-manager/data/seasons/verano-2026-2027/{rutas-del-norte,cutcsa,coetc,ucot,come}/` y resuelve URLs canónicas desde `registry/pages_registry.json` (fallback seguro a la guía de empresa). `scripts/build_html.py` regenera `index.html`, `llms.txt` y `sitemap.xml`.
 
 ## 📁 Archivos Clave
 `index.html`, `CNAME`, `js/data.js`, `js/app.js`, `css/styles.css`, `scripts/build_index_data.py`, `scripts/build_html.py`, `scripts/verify_index.py`

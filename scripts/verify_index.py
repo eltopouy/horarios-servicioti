@@ -40,8 +40,17 @@ def run_tests():
     json_str = raw_data.split("window.HORARIOS_DATA = ", 1)[1].rstrip(";\n")
     data = json.loads(json_str)
 
-    if len(data["lineas"]) < 90:
-        errors.append(f"Se esperaban al menos 90 líneas, encontradas: {len(data['lineas'])}")
+    if len(data["lineas"]) < 200:
+        errors.append(f"Se esperaban al menos 200 líneas (STM urbanas + suburbanas), encontradas: {len(data['lineas'])}")
+
+    emps = {l.get("empresa") for l in data["lineas"]}
+    for req_emp in ("COPSA", "CUTCSA", "COETC", "UCOT", "COME", "COPSA Este", "Rutas del Norte"):
+        if req_emp not in emps:
+            errors.append(f"Falta operador esperado en js/data.js: {req_emp}")
+
+    uids = [l.get("uid") for l in data["lineas"]]
+    if len(uids) != len(set(uids)):
+        errors.append(f"Se detectaron UIDs duplicados en js/data.js: {len(uids) - len(set(uids))}")
 
     for l in data["lineas"]:
         if not l["url"].startswith("https://www.servicioti.com.uy/"):
