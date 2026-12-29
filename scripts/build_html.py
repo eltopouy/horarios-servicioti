@@ -23,6 +23,11 @@ guias = dataset["guiasMaestras"]
 lineas = dataset["lineas"]
 localidades = dataset["localidades"]
 archivo = dataset["archivoBlogger"]
+cnt_copsa = sum(1 for x in lineas if x["empresa"] == "COPSA")
+cnt_cutcsa = sum(1 for x in lineas if x["empresa"] == "CUTCSA")
+cnt_este = sum(1 for x in lineas if x["empresa"] == "COPSA Este")
+cnt_coetc = sum(1 for x in lineas if x["empresa"] == "COETC")
+cnt_rdn = sum(1 for x in lineas if x["empresa"] == "Rutas del Norte")
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
@@ -76,12 +81,12 @@ schema_json_ld = {
             "@type": "CollectionPage",
             "@id": "https://horarios.servicioti.com.uy/#collection",
             "url": "https://horarios.servicioti.com.uy/",
-            "name": "Directorio Maestro de Horarios de Ómnibus COPSA, CUTCSA, Línea Este y COETC (Verano 2026–2027)",
+            "name": "Directorio Maestro de Horarios de Ómnibus COPSA, CUTCSA, Línea Este, COETC y Rutas del Norte (Verano 2026–2027)",
             "isPartOf": {"@id": "https://horarios.servicioti.com.uy/#website"},
-            "about": "Horarios de transporte colectivo urbano, suburbano e interdepartamental en Montevideo, Canelones y Maldonado, Uruguay.",
+            "about": "Horarios de transporte colectivo urbano, suburbano, departamental e interdepartamental en Montevideo, Canelones y Maldonado, Uruguay.",
             "mainEntity": {
                 "@type": "ItemList",
-                "name": "Catálogo Oficial de 90 Líneas de Ómnibus en ServicioTI.com.uy",
+                "name": f"Catálogo Oficial de {len(lineas)} Líneas de Ómnibus en ServicioTI.com.uy",
                 "numberOfItems": len(lineas),
                 "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": item_list_elements
@@ -263,7 +268,7 @@ html_doc = f"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horarios de Ómnibus Uruguay Verano 2026–2027: COPSA, CUTCSA, Línea Este y COETC | ServicioTI</title>
-  <meta name="description" content="Índice oficial inteligente de horarios de ómnibus suburbanos, interdepartamentales, diferenciales y locales de Uruguay. Buscador en vivo de las 90 líneas de COPSA, CUTCSA, Línea Este y COETC por localidad, corredor y horario con acceso directo a ServicioTI.com.uy.">
+  <meta name="description" content="Índice oficial inteligente de horarios de ómnibus suburbanos, interdepartamentales, departamentales de Canelones y locales de Uruguay. Buscador en vivo de las {len(lineas)} líneas de COPSA, CUTCSA, Línea Este, COETC y Rutas del Norte.">
   <meta name="keywords" content="horarios omnibus uruguay, horarios copsa, horarios cutcsa, horarios linea este copsa, horarios coetc 222, horarios 710, horarios 711, horarios 712, horarios 713, horarios 714, horarios c1 c2 c3 c4 c5, omnibus montevideo canelones, omnibus punta del este piriapolis, servicioti horarios">
   <meta name="author" content="Andrés Franchi Ugartemendía - ServicioTI.com.uy">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -313,10 +318,11 @@ html_doc = f"""<!DOCTYPE html>
 
       <nav class="nav-links" aria-label="Navegación rápida del índice">
         <a href="#guias-oficiales" class="nav-pill">📚 Catálogos</a>
-        <a href="#catalogo-lineas" class="nav-pill">🚌 90 Líneas</a>
-        <a href="#directorio-localidades" class="nav-pill">📍 89 Localidades</a>
-        <a href="#archivo-blogger" class="nav-pill">🗂️ Archivo Completo (68)</a>
-        <a href="#preguntas-frecuentes" class="nav-pill">❓ Ayuda y Teléfonos</a>
+        <a href="#catalogo-lineas" class="nav-pill">🚌 {len(lineas)} Líneas</a>
+        <a href="#directorio-localidades" class="nav-pill">📍 {len(localidades)} Localidades</a>
+        <a href="#archivo-blogger" class="nav-pill">🗂️ Archivo ({len(archivo)})</a>
+        <a href="https://buses.servicioti.com.uy/" target="_blank" rel="noopener" class="nav-pill">🗺️ Radar GPS ↗</a>
+        <a href="#preguntas-frecuentes" class="nav-pill">❓ Ayuda</a>
       </nav>
 
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -438,11 +444,11 @@ html_doc = f"""<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- CATÁLOGO INTERACTIVO DE LAS 90 LÍNEAS -->
+    <!-- CATÁLOGO INTERACTIVO DE TODAS LAS LÍNEAS -->
     <section id="catalogo-lineas" class="section-block">
       <div class="section-header">
         <div>
-          <h2 class="section-title">🚌 Índice Maestro de Líneas y Radar de Próximas Salidas</h2>
+          <h2 class="section-title">🚌 Índice Maestro de Líneas ({len(lineas)}) y Radar de Próximas Salidas</h2>
           <p class="section-subtitle">Cada tarjeta calcula el próximo coche en tiempo real y enlaza directamente a la publicación oficial en <strong>www.servicioti.com.uy</strong></p>
         </div>
       </div>
@@ -452,10 +458,11 @@ html_doc = f"""<!DOCTYPE html>
         <div class="filter-tabs-row">
           <div class="company-tabs" role="tablist" aria-label="Filtrar por empresa de transporte">
             <button type="button" class="tab-btn active" data-empresa="ALL">🌐 Todas ({len(lineas)})</button>
-            <button type="button" class="tab-btn" data-empresa="COPSA">🟦 COPSA Suburbana (52)</button>
-            <button type="button" class="tab-btn" data-empresa="CUTCSA">🟥 CUTCSA C • D • L (34)</button>
-            <button type="button" class="tab-btn" data-empresa="COPSA Este">🟩 COPSA Línea Este y 713 (2)</button>
-            <button type="button" class="tab-btn" data-empresa="COETC">🟪 COETC 222 / 222D (2)</button>
+            <button type="button" class="tab-btn" data-empresa="COPSA">🟦 COPSA Suburbana ({cnt_copsa})</button>
+            <button type="button" class="tab-btn" data-empresa="CUTCSA">🟥 CUTCSA C • D • L ({cnt_cutcsa})</button>
+            <button type="button" class="tab-btn" data-empresa="COPSA Este">🟩 COPSA Línea Este y 713 ({cnt_este})</button>
+            <button type="button" class="tab-btn" data-empresa="COETC">🟪 COETC 222 / 222D ({cnt_coetc})</button>
+            <button type="button" class="tab-btn" data-empresa="Rutas del Norte">🚐 Rutas del Norte ({cnt_rdn})</button>
             <button type="button" class="tab-btn" data-empresa="FAVS">⭐ Mis Favoritas (<span id="favCountBadge">0</span>)</button>
           </div>
         </div>
@@ -614,7 +621,9 @@ html_doc = f"""<!DOCTYPE html>
         <div class="footer-col">
           <h4>🌐 Ecosistema ServicioTI.com.uy</h4>
           <ul>
+            <li><a href="https://buses.servicioti.com.uy/" target="_blank" rel="noopener">Radar GPS en Google Maps (buses.servicioti.com.uy)</a></li>
             <li><a href="https://www.servicioti.com.uy/" target="_blank" rel="noopener">Portal Principal ServicioTI</a></li>
+            <li><a href="https://www.servicioti.com.uy/p/horarios-rutas-del-norte.html" target="_blank" rel="noopener">Horarios Rutas del Norte (Canelones)</a></li>
             <li><a href="https://truco-uruguayo.servicioti.com.uy/" target="_blank" rel="noopener">Truco Uruguayo Online</a></li>
             <li><a href="https://conga.servicioti.com.uy/" target="_blank" rel="noopener">Conga Uruguaya Premium</a></li>
             <li><a href="https://www.servicioti.com.uy/p/juegos-de-cartas-uruguayos-online-truco.html" target="_blank" rel="noopener">Portal de Juegos Criollos</a></li>

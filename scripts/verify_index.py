@@ -70,13 +70,17 @@ def run_tests():
     if local_schedule_links:
         errors.append(f"Se encontraron enlaces locales que retienen tráfico fuera de Blogger: {local_schedule_links[:5]}")
 
-    # 4b. Verificar que llms.txt no tenga enlaces /YYYY/MM/ redirigidos por 301
-    llms_path = os.path.join(BASE_DIR, "llms.txt")
-    if os.path.exists(llms_path) and os.path.exists(legacy_redirects_csv):
-        llms_txt = open(llms_path, encoding="utf-8").read()
-        stale_llms = sorted(p for p in redirected_paths if p in llms_txt)
-        if stale_llms:
-            errors.append(f"llms.txt contiene URLs antiguas redirigidas por 301 ({len(stale_llms)}): {stale_llms[:5]}")
+    # 4b. Verificar que llms.txt y llms-full.txt no tengan enlaces /YYYY/MM/ redirigidos por 301
+    for llms_fn in ("llms.txt", "llms-full.txt"):
+        llms_path = os.path.join(BASE_DIR, llms_fn)
+        if os.path.exists(llms_path) and os.path.exists(legacy_redirects_csv):
+            llms_txt = open(llms_path, encoding="utf-8").read()
+            stale_llms = sorted(p for p in redirected_paths if p in llms_txt)
+            if stale_llms:
+                errors.append(f"{llms_fn} contiene URLs antiguas redirigidas por 301 ({len(stale_llms)}): {stale_llms[:5]}")
+
+    if "https://buses.servicioti.com.uy/" not in html_content:
+        errors.append("index.html no incluye enlace a https://buses.servicioti.com.uy/")
 
     # Verificar JSON-LD
     ld_match = re.search(r'<script type="application/ld\+json">\s*([\s\S]*?)\s*</script>', html_content)

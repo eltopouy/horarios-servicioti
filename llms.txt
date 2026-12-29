@@ -1,6 +1,6 @@
 # Horarios de Ómnibus Uruguay — ServicioTI (Verano 2026–2027)
 
-> Índice maestro interactivo (`https://horarios.servicioti.com.uy/`) con 90 líneas indexadas (8266 salidas registradas) que enlaza a las páginas canónicas fijas en `https://www.servicioti.com.uy/p/...`.
+> Índice maestro interactivo (`https://horarios.servicioti.com.uy/`) con 97 líneas indexadas (8470 salidas registradas) que enlaza a las páginas canónicas fijas en `https://www.servicioti.com.uy/p/...`.
 > Actualizado: 2026-12-29 | Zona horaria: America/Montevideo (UTC-3).
 
 ## Propiedades Web del Ecosistema Transporte ServicioTI
@@ -20,7 +20,7 @@
 - [Horarios SATT Canelones (S5–S8)](https://www.servicioti.com.uy/p/horarios-satt-canelones.html)
 - [Horarios Rutas del Norte Canelones (R1–R25)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte.html)
 
-## Líneas Indexadas (90 páginas canónicas)
+## Líneas Indexadas (97 páginas canónicas)
 - [COETC Línea 222: Montevideo ↔ Parque del Plata (por Interbalnearia / Giannattasio)](https://www.servicioti.com.uy/p/horarios-coetc-linea-222.html): Corredor Interbalnearia (COETC) | 196 sal. | Montevideo (Tres Cruces / Río Branco), Lagomar, Solymar, El Pinar, Salinas
 - [COETC Línea 222D: Montevideo ↔ Parque del Plata (Servicio Directo / Semidirecto)](https://www.servicioti.com.uy/p/horarios-coetc-linea-222d.html): Corredor Interbalnearia (COETC) | 5 sal. | Montevideo (Tres Cruces / Río Branco), Lagomar, Solymar, El Pinar, Salinas
 - [COPSA Línea 1A: MONTEVIDEO / CANELONES](https://www.servicioti.com.uy/p/horarios-copsa-linea-1a.html): Corredor Ruta 5 | 32 sal. | Canelones, Juanicó, La Paz, Las Piedras, Montevideo (Tres Cruces / Río Branco)
@@ -96,7 +96,7 @@
 - [CUTCSA Línea L2: Ruta 8 Km 16 - Belloni y Gral. Flores](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l2.html): Corredor L (Locales Montevideo) | 132 sal. | Intercambiador Belloni, Ruta 8 (Km 16 / Punta de Rieles)
 - [CUTCSA Línea L20: Portones (Circuito)](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l20.html): Corredor L (Locales Montevideo) | 58 sal. | Portones
 - [CUTCSA Línea L22: Barrio Capra - Gruta de Lourdes](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l22.html): Corredor L (Locales Montevideo) | 63 sal. | Barrio Capra, Gruta de Lourdes
-- [CUTCSA Línea L23: Punta Carretas - Pocitos (Sin servicio)](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l23.html): Corredor L (Locales Montevideo) | 66 sal. | Pocitos, Punta Carretas
+- [CUTCSA Línea L23: Punta Carretas - Pocitos (Solo Sáb., Dom. y Feriados)](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l23.html): Corredor L (Locales Montevideo) | 66 sal. | Pocitos, Punta Carretas
 - [CUTCSA Línea L26: Terminal Cerro - Belvedere](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l26.html): Corredor L (Locales Montevideo) | 35 sal. | Belvedere, Cerro
 - [CUTCSA Línea L28: Planta Islas Canarias - Paso Molino](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l28.html): Corredor L (Locales Montevideo) | 100 sal. | Islas Canarias, Paso Molino
 - [CUTCSA Línea L3: Terminal Colón - Paso Molino](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l3.html): Corredor L (Locales Montevideo) | 71 sal. | Colón, Paso Molino
@@ -111,3 +111,10 @@
 - [CUTCSA Línea L6: Paso de la Arena - Terminal Cerro](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l6.html): Corredor L (Locales Montevideo) | 100 sal. | Cerro, Paso de la Arena
 - [CUTCSA Línea L8: Santa Catalina - Terminal Cerro](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l8.html): Corredor L (Locales Montevideo) | 26 sal. | Cerro, Santa Catalina
 - [CUTCSA Línea L9: Saravia y F. Hernández - Int. Belloni](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l9.html): Corredor L (Locales Montevideo) | 154 sal. | Intercambiador Belloni
+- [Rutas del Norte Línea R1: PANDO ↔ SAUCE](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r1.html): Eje Pando – Emp. Rutas 75 y 7 – Sauce (Canelones) | 6 sal. | Pando, Cuchilla de Rocha, Emp. Rutas 75 y 7, Empalme Sauce, Villa Serena
+- [Rutas del Norte Línea R10: PANDO ↔ SALINAS (por Ruta 87 y Achiras · Pinamar)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r10.html): Eje Pando – Empalme Olmos – Costa de Oro (Canelones) | 46 sal. | Pando, Empalme Olmos, Viviendas, Ruta 87 y Achiras, Obelisco Salinas
+- [Rutas del Norte Línea R11: PANDO ↔ SALINAS (por ANCAP Pinamar · Ruta 87 y Achiras)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r11.html): Eje Pando – Empalme Olmos – Pinamar – Salinas (Canelones) | 46 sal. | Pando, Empalme Olmos, Viviendas, ANCAP Pinamar, Obelisco Salinas
+- [Rutas del Norte Línea R12: PANDO ↔ SALINAS (por Azulejos / Empalme Olmos)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r12.html): Eje Pando – Empalme Olmos (Azulejos) – Salinas (Canelones) | 3 sal. | Pando, Empalme Olmos, Azulejos, Obelisco Salinas, Salinas
+- [Rutas del Norte Línea R20: PANDO ↔ TOLEDO (Villa Garín, por Suárez y Emp. Sauce)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r20.html): Eje Pando – Joaquín Suárez – Empalme Sauce – Toledo (Canelones) | 75 sal. | Pando, Joaquín Suárez, Empalme Sauce, Toledo, Villa Garín
+- [Rutas del Norte Línea R24: PANDO ↔ KM. CERO CAMINO DEL ANDALUZ (por Suárez)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r24.html): Eje Pando – Joaquín Suárez – Camino del Andaluz (Canelones) | 25 sal. | Pando, Joaquín Suárez, Camino del Andaluz, Km. Cero
+- [Rutas del Norte Línea R25: PANDO ↔ PARQUE DEL PLATA / ATLÁNTIDA](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r25.html): Eje Pando – Empalme Olmos – Parque del Plata – Atlántida (Canelones) | 3 sal. | Pando, Empalme Olmos, Viviendas, Obelisco Salinas, Parque del Plata

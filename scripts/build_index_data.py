@@ -705,6 +705,26 @@ guias_maestras = [
         "icono": "🏛️",
         "color": "#0f172a",
         "url": "https://www.servicioti.com.uy/p/horarios-omnibus.html"
+    },
+    {
+        "id": "guia-rutas-del-norte-pagina",
+        "titulo": "Guía Oficial Rutas del Norte (Canelones · R1 a R25)",
+        "subtitulo": "Líneas departamentales desde Pando hacia Salinas, Pinamar, Sauce, Toledo (Villa Garín) y Parque del Plata",
+        "empresa": "Rutas del Norte",
+        "badge": "Canelones",
+        "icono": "🚐",
+        "color": "#0f766e",
+        "url": "https://www.servicioti.com.uy/p/horarios-rutas-del-norte.html"
+    },
+    {
+        "id": "guia-satt-pagina",
+        "titulo": "Guía Oficial SATT Canelones (S5–S8)",
+        "subtitulo": "Información y canales oficiales para servicios departamentales SATT en Canelones",
+        "empresa": "SATT",
+        "badge": "Canelones",
+        "icono": "🟡",
+        "color": "#a16207",
+        "url": "https://www.servicioti.com.uy/p/horarios-satt-canelones.html"
     }
 ]
 
@@ -753,6 +773,55 @@ for _l in lineas_master:
         _pf["total"] = _pf["habiles"] + _pf["sabados"] + _pf["domingos"]
         _l["salidas"] = _ps
         _l["frecuencias"] = _pf
+        if "Sin servicio" in str(_l.get("nombre") or "") and _ov.get("nombre") and "Sin servicio" not in str(_ov["nombre"]):
+            _l["nombre"] = _ov["nombre"]
+            _l["destino"] = _ov.get("destino") or _l.get("destino")
+            _l["nombreCompleto"] = f"{_l.get('empresa', '')} Línea {_l.get('id', '')}: {_ov['nombre']}"
+
+# Superponer líneas verificadas de Rutas del Norte (Canelones) desde verano-2026-2027
+_existing_uids = {str(_l.get("uid") or "").upper() for _l in lineas_master}
+_rdn_dir = os.path.join(_verano_dir, "rutas-del-norte")
+if os.path.isdir(_rdn_dir):
+    for _fn in sorted(os.listdir(_rdn_dir)):
+        if not _fn.endswith(".json"):
+            continue
+        _d = json.load(open(os.path.join(_rdn_dir, _fn), encoding="utf-8"))
+        if _d.get("seasonStatus") != "verified":
+            continue
+        _rid = str(_d.get("id") or "").strip().upper()
+        _uid = f"RDN-{_rid}"
+        if _uid in _existing_uids:
+            continue
+        _ps = {
+            _dt: {"ida": _plain_times(_d["salidas"][_dt]["ida"]), "vuelta": _plain_times(_d["salidas"][_dt]["vuelta"])}
+            for _dt in ("habiles", "sabados", "domingos")
+        }
+        _pf = {_dt: len(_ps[_dt]["ida"]) + len(_ps[_dt]["vuelta"]) for _dt in ("habiles", "sabados", "domingos")}
+        _pf["total"] = _pf["habiles"] + _pf["sabados"] + _pf["domingos"]
+        _url = str(_d.get("targetUrl") or f"{_BLOG_BASE}/p/horarios-rutas-del-norte-linea-{_rid.lower()}.html").strip()
+        lineas_master.append({
+            "uid": _uid,
+            "id": _rid,
+            "codigoCorto": _rid,
+            "empresa": "Rutas del Norte",
+            "nombre": _d.get("nombre") or f"{_d.get('origen', '')} ↔ {_d.get('destino', '')}",
+            "nombreCompleto": f"Rutas del Norte Línea {_rid}: {_d.get('nombre', '')}",
+            "origen": _d.get("origen") or "Pando",
+            "destino": _d.get("destino") or "",
+            "corredor": _d.get("corredor") or "Canelones",
+            "departamento": "Canelones",
+            "localidades": _d.get("localidades") or [],
+            "url": _url,
+            "urlsPorDia": {"habiles": _url, "sabados": _url, "domingos": _url},
+            "frecuencias": _pf,
+            "salidas": _ps,
+            "novedad": "Lunes a Viernes Verano 2027 (28/12/2026) · Sáb/Dom PDFs oficiales",
+            "postsRelacionados": [
+                {"titulo": "Guía Oficial Rutas del Norte Canelones", "url": f"{_BLOG_BASE}/p/horarios-rutas-del-norte.html", "diaTipo": "general"},
+            ],
+            "destacada": _rid in ("R10", "R11", "R20"),
+        })
+        _existing_uids.add(_uid)
 
 _redirect_map = {}
 if os.path.exists(_redirects_csv):

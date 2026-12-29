@@ -3,7 +3,7 @@
  * Estrategia: Stale-While-Revalidate para el índice instantáneo;
  * las consultas completas navegan directamente a www.servicioti.com.uy (Blogger).
  */
-const CACHE_NAME = 'horarios-servicioti-v1.1.1';
+const CACHE_NAME = 'horarios-servicioti-v1.1.2';
 const CORE_ASSETS = [
   './',
   './index.html',
