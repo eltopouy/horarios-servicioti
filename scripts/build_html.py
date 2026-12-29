@@ -8,6 +8,7 @@ Asegura que los rastreadores (Googlebot, Bingbot, Perplexity, ChatGPT) vean el 1
 import os
 import json
 import html
+from datetime import datetime, timedelta, timezone
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_JS_PATH = os.path.join(BASE_DIR, "js", "data.js")
@@ -31,6 +32,38 @@ cnt_rdn = sum(1 for x in lineas if x["empresa"] == "Rutas del Norte")
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
+
+# 0. Avisos dinámicos de Fiestas / Feriados (UTC-3 Montevideo) desde servicioti-horarios-manager
+_seasons_path = os.path.join(os.path.dirname(BASE_DIR), "servicioti-horarios-manager", "data", "seasons.json")
+holiday_banner_html = ""
+if os.path.exists(_seasons_path):
+    _uy_today = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    _scfg = json.load(open(_seasons_path, encoding="utf-8"))
+    _blocks = []
+    for _hk in ("holidayNotices", "upcomingHolidayNotices"):
+        _hc = _scfg.get(_hk) or {}
+        if not _hc:
+            continue
+        _d_from = str(_hc.get("activeFrom") or "").strip()
+        _d_until = str(_hc.get("activeUntil") or "").strip()
+        if _d_until and _uy_today > _d_until:
+            continue
+        _title = str(_hc.get("title") or "Horarios especiales de Fiestas")
+        _text = str(_hc.get("defaultText") or "")
+        _links = []
+        for _op_name, _op_data in (_hc.get("byOperator") or {}).items():
+            for _lk in (_op_data.get("links") or []):
+                _u = str(_lk.get("url") or "").strip()
+                if _u.startswith("https://") and _u.lower().endswith(".pdf"):
+                    _links.append(f'<a href="{esc(_u)}" target="_blank" rel="noopener">{esc(_op_name)}: {esc(_lk.get("label") or "PDF oficial")} ↗</a>')
+        _links_html = f'<div class="holiday-alert-links">{" · ".join(_links)}</div>' if _links else ""
+        _hidden = " hidden" if (_d_from and _uy_today < _d_from) else ""
+        _attrs = (f' data-active-from="{esc(_d_from)}"' if _d_from else "") + (f' data-active-until="{esc(_d_until)}"' if _d_until else "") + _hidden
+        _blocks.append(
+            f'<aside class="holiday-alert" role="note" aria-label="Aviso de horarios especiales"{_attrs}>'
+            f'<strong>{esc(_title)}:</strong> {esc(_text)}{_links_html}</aside>'
+        )
+    holiday_banner_html = "\n    ".join(_blocks)
 
 # 1. Construir JSON-LD Schema.org (WebSite + CollectionPage + ItemList de 90 BusTrips + FAQPage)
 item_list_elements = []
@@ -409,6 +442,7 @@ html_doc = f"""<!DOCTYPE html>
   </section>
 
   <main class="container">
+    {holiday_banner_html}
 
     <!-- PLANIFICADOR INTELIGENTE ORIGEN ↔ DESTINO -->
     <section class="planner-card" aria-label="Planificador de viaje entre localidades">

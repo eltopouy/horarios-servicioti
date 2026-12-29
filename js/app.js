@@ -687,9 +687,32 @@
     }
   }
 
+  function updateHolidayAlerts() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Montevideo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach((p) => { map[p.type] = p.value; });
+      const todayUy = `${map.year || '2026'}-${map.month || '01'}-${map.day || '01'}`;
+      document.querySelectorAll('.holiday-alert').forEach((el) => {
+        const dFrom = el.getAttribute('data-active-from') || '';
+        const dUntil = el.getAttribute('data-active-until') || '';
+        const visible = (!dFrom || todayUy >= dFrom) && (!dUntil || todayUy <= dUntil);
+        el.hidden = !visible;
+      });
+    } catch (e) {
+      /* Mantener estado pre-renderizado si Intl falla */
+    }
+  }
+
   // Inicialización al cargar el DOM
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    updateHolidayAlerts();
     updateClockUI();
     updateFavCountBadge();
     initPlannerAndCorridors();

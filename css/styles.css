@@ -77,6 +77,39 @@
   --shadow-lg: 0 16px 36px -6px rgba(0, 0, 0, 0.6);
 }
 
+.holiday-alert {
+  margin: 18px 0 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+}
+
+.holiday-alert a {
+  color: #92400e;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.holiday-alert-links {
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+
+[data-theme="dark"] .holiday-alert {
+  background: rgba(217, 119, 6, 0.16);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
+}
+
+[data-theme="dark"] .holiday-alert a {
+  color: #fcd34d;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
