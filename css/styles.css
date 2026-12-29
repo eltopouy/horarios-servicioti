@@ -40,6 +40,11 @@
   --coetc-badge-bg: #6d28d9;
   --coetc-badge-text: #ffffff;
 
+  --rdn-primary: #0f766e;
+  --rdn-bg: #f0fdfa;
+  --rdn-badge-bg: #0f766e;
+  --rdn-badge-text: #ffffff;
+
   --live-green: #16a34a;
   --live-green-bg: #dcfce7;
   --live-amber: #d97706;
@@ -68,6 +73,7 @@
   --cutcsa-bg: rgba(217, 35, 46, 0.16);
   --este-bg: rgba(4, 120, 87, 0.18);
   --coetc-bg: rgba(109, 40, 217, 0.18);
+  --rdn-bg: rgba(15, 118, 110, 0.2);
 
   --live-green-bg: rgba(22, 163, 74, 0.2);
   --live-amber-bg: rgba(217, 119, 6, 0.2);
@@ -337,6 +343,8 @@ a {
 
 .Omnisearch-box:focus-within {
   border-color: var(--brand-accent);
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
 }
 
 .search-icon {
@@ -513,10 +521,11 @@ a {
   color: var(--text-main);
   font-size: 14px;
   font-weight: 600;
-  outline: none;
 }
 
-.planner-select:focus {
+.planner-select:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
   border-color: var(--brand-primary);
 }
 
@@ -743,6 +752,8 @@ a {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .filter-select {
@@ -753,6 +764,9 @@ a {
   color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  flex: 1 1 180px;
 }
 
 .results-counter {
@@ -762,11 +776,11 @@ a {
 }
 
 /* ==========================================================================
-   GRILLA DE TARJETAS DE LÍNEAS (90 LÍNEAS)
+   GRILLA DE TARJETAS DE LÍNEAS
    ========================================================================== */
 .lines-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(365px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -778,6 +792,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-inline-size: 0;
   overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
@@ -798,6 +813,10 @@ a {
 
 .line-card[data-empresa="COETC"]:hover {
   border-color: var(--coetc-primary);
+}
+
+.line-card[data-empresa="Rutas del Norte"]:hover {
+  border-color: var(--rdn-primary);
 }
 
 /* CABECERA DE TARJETA */
@@ -823,10 +842,16 @@ a {
   background: var(--coetc-bg);
 }
 
+.line-card[data-empresa="Rutas del Norte"] .lc-header {
+  background: var(--rdn-bg);
+}
+
 .lc-id-group {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-inline-size: 0;
+  flex: 1 1 auto;
 }
 
 .lc-badge {
@@ -857,11 +882,22 @@ a {
   color: var(--coetc-badge-text);
 }
 
+.line-card[data-empresa="Rutas del Norte"] .lc-badge {
+  background: var(--rdn-badge-bg);
+  color: var(--rdn-badge-text);
+}
+
+.lc-title-wrap {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
 .lc-title-wrap h3 {
   font-size: 15.5px;
   font-weight: 800;
   color: var(--text-main);
   line-height: 1.28;
+  overflow-wrap: anywhere;
 }
 
 .lc-meta-tags {
@@ -950,7 +986,7 @@ a {
 
 .radar-times-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -959,6 +995,7 @@ a {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 7px 9px;
+  min-inline-size: 0;
 }
 
 .radar-dir-label {
@@ -976,8 +1013,10 @@ a {
   color: var(--live-green);
   margin-top: 2px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
+  overflow-wrap: anywhere;
 }
 
 .radar-next-time.ended {
@@ -1007,9 +1046,10 @@ a {
 }
 
 .stop-chip {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 5px 9px;
+  min-block-size: 28px;
   border-radius: 6px;
   background: var(--bg-elevated);
   color: var(--text-secondary);
@@ -1334,7 +1374,10 @@ a {
     height: 36px;
   }
   .lines-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .radar-times-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .kbd-hint {
     display: none;
