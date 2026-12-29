@@ -368,7 +368,8 @@ html_doc = f"""<!DOCTYPE html>
         </div>
         <button type="button" id="btnThemeToggle" class="btn-theme" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema de color">🌗</button>
         <a href="https://www.servicioti.com.uy/" target="_blank" rel="noopener" class="btn-blog-top" title="Ir al Blog Principal www.servicioti.com.uy">
-          <span>Ir a ServicioTI.com.uy</span>
+          <span class="btn-blog-top-full">Ir a ServicioTI.com.uy</span>
+          <span class="btn-blog-top-short">ServicioTI</span>
           <span>↗</span>
         </a>
       </div>
@@ -433,7 +434,7 @@ html_doc = f"""<!DOCTYPE html>
           <span class="stat-desc">Localidades y Barrios</span>
         </div>
         <div class="hero-stat-card">
-          <span class="stat-num">{meta['totalFrecuencias']:,}</span>
+          <span class="stat-num">{f"{meta['totalFrecuencias']:,}".replace(",", ".")}</span>
           <span class="stat-desc">Salidas Registradas</span>
         </div>
         <div class="hero-stat-card">

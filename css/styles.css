@@ -1423,7 +1423,41 @@ a {
 /* ==========================================================================
    RESPONSIVE MOBILE
    ========================================================================== */
+.btn-blog-top-short {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .top-navbar {
+    padding: 7px 0;
+  }
+  .navbar-inner {
+    gap: 6px;
+  }
+  .brand-logo {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .brand-logo img {
+    width: 30px;
+    height: 30px;
+  }
+  .live-clock-pill {
+    font-size: 11px;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  .btn-blog-top {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .btn-blog-top-full {
+    display: none;
+  }
+  .btn-blog-top-short {
+    display: inline;
+  }
   .planner-controls {
     grid-template-columns: 1fr;
   }

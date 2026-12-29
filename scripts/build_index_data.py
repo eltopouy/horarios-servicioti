@@ -647,6 +647,16 @@ for coetc_id, coetc_name, coetc_tipo in [
 # 4. Guías Maestras y Páginas Estáticas de Blogger
 guias_maestras = [
     {
+        "id": "guia-stm-urbanas-pagina",
+        "titulo": "Hub Urbano STM Montevideo (112 Líneas)",
+        "subtitulo": "Índice completo de ómnibus urbanos regulares de Montevideo: CUTCSA, COETC, UCOT y COME",
+        "empresa": "STM Urbano",
+        "badge": "Montevideo STM",
+        "icono": "🏙️",
+        "color": "#0284c7",
+        "url": "https://www.servicioti.com.uy/p/horarios-urbanas-montevideo-stm.html"
+    },
+    {
         "id": "guia-copsa-pagina",
         "titulo": "Catálogo Oficial COPSA (52 Líneas Suburbanas)",
         "subtitulo": "Página maestra con todas las líneas por corredor: Av. Italia, Ruta 5, Centro, Locales y Compartidas",
@@ -659,7 +669,7 @@ guias_maestras = [
     {
         "id": "guia-cutcsa-pagina",
         "titulo": "Catálogo Oficial CUTCSA (Líneas C, D y L)",
-        "subtitulo": "Directorio completo de las 34 líneas Suburbanas de la Costa, Diferenciales y Locales de Montevideo",
+        "subtitulo": "Directorio de las 34 líneas Suburbanas de la Costa, Diferenciales y Locales (+65 urbanas en Guía Urbana)",
         "empresa": "CUTCSA",
         "badge": "Página Oficial",
         "icono": "🚍",
@@ -725,16 +735,6 @@ guias_maestras = [
         "icono": "🟡",
         "color": "#a16207",
         "url": "https://www.servicioti.com.uy/p/horarios-satt-canelones.html"
-    },
-    {
-        "id": "guia-stm-urbanas-pagina",
-        "titulo": "Hub Urbano STM Montevideo (112 Líneas)",
-        "subtitulo": "Índice completo de ómnibus urbanos regulares de Montevideo: CUTCSA, COETC, UCOT y COME",
-        "empresa": "STM Urbano",
-        "badge": "Montevideo STM",
-        "icono": "🏙️",
-        "color": "#0284c7",
-        "url": "https://www.servicioti.com.uy/p/horarios-urbanas-montevideo-stm.html"
     },
     {
         "id": "guia-cutcsa-urbanas-pagina",
