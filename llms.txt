@@ -1,7 +1,7 @@
 # Horarios de Ómnibus Uruguay — ServicioTI (Verano 2026–2027)
 
 > Índice maestro interactivo (`https://horarios.servicioti.com.uy/`) con 210 líneas indexadas (36300 salidas registradas) que enlaza a las páginas canónicas fijas en `https://www.servicioti.com.uy/p/...`.
-> Actualizado: 2026-12-29 | Zona horaria: America/Montevideo (UTC-3).
+> Actualizado: 2026-12-30 | Zona horaria: America/Montevideo (UTC-3).
 
 ## Propiedades Web del Ecosistema Transporte ServicioTI
 - [Horarios ServicioTI — Buscador Interactivo](https://horarios.servicioti.com.uy/)
@@ -163,15 +163,15 @@
 - [CUTCSA Línea 185: Casabó - Pocitos](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-185.html): Corredor Cerro / Oeste | 485 sal. | Casabo Pajas Blancas, Cerro, La Teja, Belvedere, Prado Nueva Savona
 - [CUTCSA Línea 186: Santa Catalina - Pocitos](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-186.html): Corredor Av. 8 de Octubre | 73 sal. | Casabo Pajas Blancas, Cerro, La Teja, Belvedere, Prado Nueva Savona
 - [CUTCSA Línea 187: Palacio de la Luz - Ciudad Vieja](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-187.html): Centro / Ciudad Vieja | 157 sal. | Aguada, Villa Muñoz Retiro, Figurita, La Comercial, Tres Cruces
-- [CUTCSA Línea 188: Ciudad Vieja - Palacio de la Luz](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Centro / Ciudad Vieja | 224 sal. | Ciudad Vieja, Centro, Cordon, Tres Cruces, La Comercial
-- [CUTCSA Línea 191: Punta Carretas - Palacio de la Luz](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Costa / Pocitos | 191 sal. | Punta Carretas, Pocitos, Buceo, Pque Batlle Villa Dolores, La Blanqueada
-- [CUTCSA Línea 192: Manga - Parque Rodó](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Av. 8 de Octubre | 427 sal. | Manga, Piedras Blancas, Las Acacias, Ituzaingo, Castro Castellanos
-- [CUTCSA Línea 195: Playa del Cerro - Buceo](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Av. Agraciada | 343 sal. | Playa del Cerro, Buceo
-- [CUTCSA Línea 199: Punta Carretas - Cementerio del Norte](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Gral. Flores | 377 sal. | Punta Carretas, Parque Rodo, Cordon, Aguada, Villa Muñoz Retiro
-- [CUTCSA Línea 21: Portones - Plaza Independencia (por Facultad de Ciencias)](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Av. Italia | 283 sal. | Carrasco Norte, Punta Gorda, Las Canteras, Malvin Norte, Malvin
-- [CUTCSA Línea 60: Ciudad Vieja - Portones](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Av. Italia | 308 sal. | Ciudad Vieja, Centro, Cordon, Pocitos, Pque Batlle Villa Dolores
-- [CUTCSA Línea 62: Pocitos - Plaza Independencia](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Costa / Pocitos | 176 sal. | Pocitos, Buceo, Pque Batlle Villa Dolores, Tres Cruces, Cordon
-- [CUTCSA Línea 64: Portones - Tres Cruces](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Av. Italia | 88 sal. | Carrasco Norte, Punta Gorda, Malvin, Buceo, Union
+- [CUTCSA Línea 188: Ciudad Vieja - Palacio de la Luz](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-188.html): Centro / Ciudad Vieja | 224 sal. | Ciudad Vieja, Centro, Cordon, Tres Cruces, La Comercial
+- [CUTCSA Línea 191: Punta Carretas - Palacio de la Luz](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-191.html): Corredor Costa / Pocitos | 191 sal. | Punta Carretas, Pocitos, Buceo, Pque Batlle Villa Dolores, La Blanqueada
+- [CUTCSA Línea 192: Manga - Parque Rodó](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-192.html): Corredor Av. 8 de Octubre | 427 sal. | Manga, Piedras Blancas, Las Acacias, Ituzaingo, Castro Castellanos
+- [CUTCSA Línea 195: Playa del Cerro - Buceo](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-195.html): Corredor Av. Agraciada | 343 sal. | Playa del Cerro, Buceo
+- [CUTCSA Línea 199: Punta Carretas - Cementerio del Norte](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-199.html): Corredor Gral. Flores | 377 sal. | Punta Carretas, Parque Rodo, Cordon, Aguada, Villa Muñoz Retiro
+- [CUTCSA Línea 21: Portones - Plaza Independencia (por Facultad de Ciencias)](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-21.html): Corredor Av. Italia | 283 sal. | Carrasco Norte, Punta Gorda, Las Canteras, Malvin Norte, Malvin
+- [CUTCSA Línea 60: Ciudad Vieja - Portones](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-60.html): Corredor Av. Italia | 308 sal. | Ciudad Vieja, Centro, Cordon, Pocitos, Pque Batlle Villa Dolores
+- [CUTCSA Línea 62: Pocitos - Plaza Independencia](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-62.html): Corredor Costa / Pocitos | 176 sal. | Pocitos, Buceo, Pque Batlle Villa Dolores, Tres Cruces, Cordon
+- [CUTCSA Línea 64: Portones - Tres Cruces](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-64.html): Corredor Av. Italia | 88 sal. | Carrasco Norte, Punta Gorda, Malvin, Buceo, Union
 - [CUTCSA Línea C1: Montevideo - Salinas](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-c1.html): Corredor C (Costa de Oro) | 201 sal. | El Pinar, Lagomar, Montevideo (Tres Cruces / Río Branco), Neptunia, Pinamar
 - [CUTCSA Línea C1SD: Montevideo - Salinas (Semidirecto)](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-c1sd.html): Corredor C (Costa de Oro) | 4 sal. | El Pinar, Lagomar, Montevideo (Tres Cruces / Río Branco), Pinamar, Salinas
 - [CUTCSA Línea C2: Montevideo - Salinas (x Giannattasio)](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-c2.html): Corredor C (Costa de Oro) | 38 sal. | El Pinar, Lagomar, Montevideo (Tres Cruces / Río Branco), Parque Roosevelt / Géant, Pinamar
@@ -187,12 +187,12 @@
 - [CUTCSA Línea D8: Ruta 8 Km 21 - Teatro Solís](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-d8.html): Corredor D (Diferenciales) | 169 sal. | Ciudad Vieja, Intercambiador Belloni, Ruta 8 (Km 16 / Punta de Rieles), Ruta 8 (Villa García / Km 21)
 - [CUTCSA Línea DM1 (CUTCSA): Zonamerica - Punta Carretas](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-dm1-cutcsa.html): Corredor D (Diferenciales) | 155 sal. | Aeropuerto de Carrasco, Parque Roosevelt / Géant, Pocitos, Portones, Punta Carretas
 - [CUTCSA Línea DM1 (CUTCSA): Zonamerica - Punta Carretas](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-dm1-cutcsa.html): Corredor D (Diferenciales) | 155 sal. | Aeropuerto de Carrasco, Parque Roosevelt / Géant, Pocitos, Portones, Punta Carretas
-- [CUTCSA Línea E14: Ciudad Vieja - Pocitos](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Costa / Pocitos | 136 sal. | Ciudad Vieja, Centro, Barrio Sur, Palermo, Parque Rodo
-- [CUTCSA Línea G10: Cno. Melilla - Terminal Colón](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Terminal Colón | 78 sal. | Cno. Melilla, Terminal Colón
-- [CUTCSA Línea G11: Cno. Melilla - Terminal Colón](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Terminal Colón | 87 sal. | Cno. Melilla, Terminal Colón
-- [CUTCSA Línea G3: Conciliación - Terminal Colón](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Terminal Colón | 142 sal. | Sayago, Conciliacion, Colon Centro y Noroeste
-- [CUTCSA Línea G6: Terminal Colón - Pororó](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Terminal Colón | 16 sal. | Colon Centro y Noroeste
-- [CUTCSA Línea G8: Terminal Colón - Hipódromo de Las Piedras](https://www.servicioti.com.uy/p/horarios-cutcsa-lineas-urbanas.html): Corredor Av. 8 de Octubre | 64 sal. | Colon Centro y Noroeste, Colon Sureste Abayuba, Lezica Melilla
+- [CUTCSA Línea E14: Ciudad Vieja - Pocitos](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-e14.html): Corredor Costa / Pocitos | 136 sal. | Ciudad Vieja, Centro, Barrio Sur, Palermo, Parque Rodo
+- [CUTCSA Línea G10: Cno. Melilla - Terminal Colón](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-g10.html): Corredor Terminal Colón | 78 sal. | Cno. Melilla, Terminal Colón
+- [CUTCSA Línea G11: Cno. Melilla - Terminal Colón](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-g11.html): Corredor Terminal Colón | 87 sal. | Cno. Melilla, Terminal Colón
+- [CUTCSA Línea G3: Conciliación - Terminal Colón](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-g3.html): Corredor Terminal Colón | 142 sal. | Sayago, Conciliacion, Colon Centro y Noroeste
+- [CUTCSA Línea G6: Terminal Colón - Pororó](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-g6.html): Corredor Terminal Colón | 16 sal. | Colon Centro y Noroeste
+- [CUTCSA Línea G8: Terminal Colón - Hipódromo de Las Piedras](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-g8.html): Corredor Av. 8 de Octubre | 64 sal. | Colon Centro y Noroeste, Colon Sureste Abayuba, Lezica Melilla
 - [CUTCSA Línea L1: Pajas Blancas - Paso de la Arena](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l1.html): Corredor L (Locales Montevideo) | 58 sal. | Pajas Blancas, Paso de la Arena
 - [CUTCSA Línea L15: Pajas Blancas - Terminal Cerro](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l15.html): Corredor L (Locales Montevideo) | 201 sal. | Cerro, Pajas Blancas
 - [CUTCSA Línea L2: Ruta 8 Km 16 - Belloni y Gral. Flores](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-l2.html): Corredor L (Locales Montevideo) | 132 sal. | Intercambiador Belloni, Ruta 8 (Km 16 / Punta de Rieles)
@@ -220,19 +220,19 @@
 - [Rutas del Norte Línea R20: PANDO ↔ TOLEDO (Villa Garín, por Suárez y Emp. Sauce)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r20.html): Eje Pando – Joaquín Suárez – Empalme Sauce – Toledo (Canelones) | 75 sal. | Pando, Joaquín Suárez, Empalme Sauce, Toledo, Villa Garín
 - [Rutas del Norte Línea R24: PANDO ↔ KM. CERO CAMINO DEL ANDALUZ (por Suárez)](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r24.html): Eje Pando – Joaquín Suárez – Camino del Andaluz (Canelones) | 25 sal. | Pando, Joaquín Suárez, Camino del Andaluz, Km. Cero
 - [Rutas del Norte Línea R25: PANDO ↔ PARQUE DEL PLATA / ATLÁNTIDA](https://www.servicioti.com.uy/p/horarios-rutas-del-norte-linea-r25.html): Eje Pando – Empalme Olmos – Parque del Plata – Atlántida (Canelones) | 3 sal. | Pando, Empalme Olmos, Viviendas, Obelisco Salinas, Parque del Plata
-- [UCOT Línea 17: Casabó - Punta Carretas](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Cerro / Oeste | 197 sal. | Casabo Pajas Blancas, Cerro, La Teja, Capurro Bella Vista, Prado Nueva Savona
+- [UCOT Línea 17: Casabó - Punta Carretas](https://www.servicioti.com.uy/p/horarios-ucot-linea-17.html): Corredor Cerro / Oeste | 197 sal. | Casabo Pajas Blancas, Cerro, La Teja, Capurro Bella Vista, Prado Nueva Savona
 - [UCOT Línea 300: Plaza Zitarrosa - Instrucciones y José Belloni](https://www.servicioti.com.uy/p/horarios-ucot-linea-300.html): Corredor Av. 8 de Octubre | 420 sal. | Barrio Sur, Palermo, Punta Carretas, Parque Rodo, Pocitos
-- [UCOT Línea 306: Casabó - Géant](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. Italia | 403 sal. | Casabo Pajas Blancas, Cerro, La Teja, Belvedere, Prado Nueva Savona
-- [UCOT Línea 316: Pocitos - Cno. Maldonado Km 16](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 319 sal. | Punta Carretas, Pocitos, Pque Batlle Villa Dolores, La Blanqueada, Union
-- [UCOT Línea 328: Mendoza e Instrucciones - Punta Carretas](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 187 sal. | Manga Toledo Chico, Casavalle, Las Acacias, Castro Castellanos, Mercado Modelo y Bolivar
-- [UCOT Línea 329: Punta Carretas - Aviación Civil](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Terminal Colón | 207 sal. | Punta Carretas, Pocitos, Buceo, Pque Batlle Villa Dolores, La Blanqueada
-- [UCOT Línea 330: Ciudadela - Mendoza e Instrucciones](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 186 sal. | Centro, Cordon, Tres Cruces, La Blanqueada, Union
-- [UCOT Línea 370: Portones - Playa del Cerro](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. Italia | 310 sal. | Portones, Playa del Cerro
-- [UCOT Línea 396: Mendoza e Instrucciones - Caja de Jubilaciones](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Gral. Flores | 50 sal. | Mendoza e Instrucciones, Caja de Jubilaciones
-- [UCOT Línea 71: Mendoza e Instrucciones - Rivera y Bv. Artigas](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Gral. Flores | 88 sal. | Mendoza e Instrucciones, Rivera y Bv. Artigas
-- [UCOT Línea 79: Intercambiador Belloni - Ciudadela (Circuito)](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 47 sal. | Centro, Cordon, Aguada, Villa Muñoz Retiro, La Comercial
-- [UCOT Línea L12: Playa del Cerro - Puntas de Sayago](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Cerro / Oeste | 53 sal. | Playa del Cerro, Puntas de Sayago
-- [UCOT Línea L13: Toledo - Mendoza e Instrucciones](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 185 sal. | Toledo, Villa Crespo y San Andres, Manga Toledo Chico
-- [UCOT Línea L31: Mendoza e Instrucciones - Cirilo](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 32 sal. | Manga Toledo Chico
-- [UCOT Línea L32: Manga - Transatlántico](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 34 sal. | Manga, Manga Toledo Chico
-- [UCOT Línea L33: Instrucciones y José Belloni - Berges - El Jardín (por Barrio Régulo)](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Corredor Av. 8 de Octubre | 43 sal. | Manga Toledo Chico
+- [UCOT Línea 306: Casabó - Géant](https://www.servicioti.com.uy/p/horarios-ucot-linea-306.html): Corredor Av. Italia | 403 sal. | Casabo Pajas Blancas, Cerro, La Teja, Belvedere, Prado Nueva Savona
+- [UCOT Línea 316: Pocitos - Cno. Maldonado Km 16](https://www.servicioti.com.uy/p/horarios-ucot-linea-316.html): Corredor Av. 8 de Octubre | 319 sal. | Punta Carretas, Pocitos, Pque Batlle Villa Dolores, La Blanqueada, Union
+- [UCOT Línea 328: Mendoza e Instrucciones - Punta Carretas](https://www.servicioti.com.uy/p/horarios-ucot-linea-328.html): Corredor Av. 8 de Octubre | 187 sal. | Manga Toledo Chico, Casavalle, Las Acacias, Castro Castellanos, Mercado Modelo y Bolivar
+- [UCOT Línea 329: Punta Carretas - Aviación Civil](https://www.servicioti.com.uy/p/horarios-ucot-linea-329.html): Corredor Terminal Colón | 207 sal. | Punta Carretas, Pocitos, Buceo, Pque Batlle Villa Dolores, La Blanqueada
+- [UCOT Línea 330: Ciudadela - Mendoza e Instrucciones](https://www.servicioti.com.uy/p/horarios-ucot-linea-330.html): Corredor Av. 8 de Octubre | 186 sal. | Centro, Cordon, Tres Cruces, La Blanqueada, Union
+- [UCOT Línea 370: Portones - Playa del Cerro](https://www.servicioti.com.uy/p/horarios-ucot-linea-370.html): Corredor Av. Italia | 310 sal. | Portones, Playa del Cerro
+- [UCOT Línea 396: Mendoza e Instrucciones - Caja de Jubilaciones](https://www.servicioti.com.uy/p/horarios-ucot-linea-396.html): Corredor Gral. Flores | 50 sal. | Mendoza e Instrucciones, Caja de Jubilaciones
+- [UCOT Línea 71: Mendoza e Instrucciones - Rivera y Bv. Artigas](https://www.servicioti.com.uy/p/horarios-ucot-linea-71.html): Corredor Gral. Flores | 88 sal. | Mendoza e Instrucciones, Rivera y Bv. Artigas
+- [UCOT Línea 79: Intercambiador Belloni - Ciudadela (Circuito)](https://www.servicioti.com.uy/p/horarios-ucot-linea-79.html): Corredor Av. 8 de Octubre | 47 sal. | Centro, Cordon, Aguada, Villa Muñoz Retiro, La Comercial
+- [UCOT Línea L12: Playa del Cerro - Puntas de Sayago](https://www.servicioti.com.uy/p/horarios-ucot-linea-l12.html): Corredor Cerro / Oeste | 53 sal. | Playa del Cerro, Puntas de Sayago
+- [UCOT Línea L13: Toledo - Mendoza e Instrucciones](https://www.servicioti.com.uy/p/horarios-ucot-linea-l13.html): Corredor Av. 8 de Octubre | 185 sal. | Toledo, Villa Crespo y San Andres, Manga Toledo Chico
+- [UCOT Línea L31: Mendoza e Instrucciones - Cirilo](https://www.servicioti.com.uy/p/horarios-ucot-linea-l31.html): Corredor Av. 8 de Octubre | 32 sal. | Manga Toledo Chico
+- [UCOT Línea L32: Manga - Transatlántico](https://www.servicioti.com.uy/p/horarios-ucot-linea-l32.html): Corredor Av. 8 de Octubre | 34 sal. | Manga, Manga Toledo Chico
+- [UCOT Línea L33: Instrucciones y José Belloni - Berges - El Jardín (por Barrio Régulo)](https://www.servicioti.com.uy/p/horarios-ucot-linea-l33.html): Corredor Av. 8 de Octubre | 43 sal. | Manga Toledo Chico
