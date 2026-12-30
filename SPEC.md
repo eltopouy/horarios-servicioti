@@ -14,12 +14,12 @@ Aplicación web profesional e índice maestro interactivo alojado en `horarios.s
 - HTML5 Semántico Pre-Renderizado (Static SEO SSR)
 - CSS3 (Swiss-Transit Design System, Dark/Light Mode)
 - JavaScript Vanilla (ES6+, Radar en Vivo UTC-3, Planificador Origen-Destino, Web Speech API)
-- Schema.org JSON-LD (`WebSite`, `CollectionPage`, `ItemList` x 90 `BusTrip`, `FAQPage`)
+- Schema.org JSON-LD (`WebSite`, `CollectionPage`, `ItemList` x 210 `BusTrip`, `FAQPage`)
 - PWA (`manifest.json`, Service Worker `sw.js`)
 - Python 3 (Compiladores `build_index_data.py`, `build_html.py`, `verify_index.py`)
 
 ## ✅ Estado
-**✅ Verano 2026–2027 integrado con STM Urbano completo (`210` líneas, `13` guías maestras, `176` localidades/barrios, `36.300` salidas, `sw.js v1.2.0`, `content-visibility: auto` en tarjetas fuera de pantalla)**
+**✅ Verano 2026–2027 integrado con STM Urbano completo (`210` líneas, `13` guías maestras, `176` localidades/barrios, `36.300` salidas, `sw.js v1.2.2`, `content-visibility: auto` en tarjetas fuera de pantalla, `0` barrios sin tilde)**
 `scripts/build_index_data.py` carga dinámicamente todas las líneas con `seasonStatus == "verified"` desde `servicioti-horarios-manager/data/seasons/verano-2026-2027/{rutas-del-norte,cutcsa,coetc,ucot,come}/` y resuelve URLs canónicas desde `registry/pages_registry.json` (fallback seguro a la guía de empresa). `scripts/build_html.py` regenera `index.html`, `llms.txt` y `sitemap.xml`.
 
 ## 📁 Archivos Clave
