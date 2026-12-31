@@ -775,6 +775,16 @@ guias_maestras = [
         "icono": "🟩",
         "color": "#15803d",
         "url": "https://www.servicioti.com.uy/p/horarios-come-guia-lineas-urbanas.html"
+    },
+    {
+        "id": "guia-cot-pagina",
+        "titulo": "Guía Oficial COT (8 Rutas Interdepartamentales)",
+        "subtitulo": "Punta del Este, Piriápolis, Colonia, Rocha, La Paloma, Punta del Diablo, Aguas Dulces y Chuy (MTOP DNT)",
+        "empresa": "COT",
+        "badge": "Interdepartamental",
+        "icono": "🟦",
+        "color": "#0b4f8a",
+        "url": "https://www.servicioti.com.uy/p/horarios-cot-guia-todas-lineas.html"
     }
 ]
 
@@ -945,6 +955,58 @@ for _emp_dir, _emp_name in (("cutcsa", "CUTCSA"), ("coetc", "COETC"), ("ucot", "
             "novedad": "" if _has_page else f"Datos oficiales STM ({_ver_at}) · Enlace temporal a guía {_emp_name}",
             "postsRelacionados": _rel,
             "destacada": _lid_u in ("103", "181", "183", "124", "125", "127", "130", "143", "149", "405", "409", "427", "468", "494", "300", "306", "370", "522", "546", "582"),
+        })
+        _existing_uids.add(_uid)
+
+# Superponer rutas interdepartamentales COT (solo enlaces hacia Blogger — NO buses.servicioti.com.uy)
+_cot_dir = os.path.join(_verano_dir, "cot")
+if os.path.isdir(_cot_dir):
+    for _fn in sorted(os.listdir(_cot_dir)):
+        if not _fn.endswith(".json"):
+            continue
+        _d = json.load(open(os.path.join(_cot_dir, _fn), encoding="utf-8"))
+        if _d.get("seasonStatus") != "verified":
+            continue
+        _cid = str(_d.get("id") or "").strip().upper()
+        _uid = f"COT-{_cid}"
+        if _uid in _existing_uids:
+            continue
+        _ps = {
+            _dt: {"ida": _plain_times(_d["salidas"][_dt]["ida"]), "vuelta": _plain_times(_d["salidas"][_dt]["vuelta"])}
+            for _dt in ("habiles", "sabados", "domingos")
+        }
+        _pf = {_dt: len(_ps[_dt]["ida"]) + len(_ps[_dt]["vuelta"]) for _dt in ("habiles", "sabados", "domingos")}
+        _pf["total"] = _pf["habiles"] + _pf["sabados"] + _pf["domingos"]
+        _url = _early_canon.get(("cot", _cid)) or f"{_BLOG_BASE}/p/{_d.get('targetSlug', 'horarios-cot-guia-todas-lineas')}.html"
+        _orig = _d.get("origen") or "Montevideo"
+        _dest = _d.get("destino") or ""
+        _nombre = _d.get("nombre") or f"{_orig} ↔ {_dest}"
+        lineas_master.append({
+            "uid": _uid,
+            "id": _cid,
+            "codigoCorto": _cid,
+            "empresa": "COT",
+            "nombre": _nombre,
+            "nombreCompleto": f"COT {_nombre}",
+            "corredor": _d.get("corredor") or "Interdepartamental MTOP",
+            "corredorCodigo": "COT-MTOP",
+            "tipo": "Interdepartamental",
+            "departamento": "Uruguay",
+            "origen": _orig,
+            "destino": _dest,
+            "tituloIda": _d.get("idaLabel") or f"{_orig} → {_dest}",
+            "tituloVuelta": _d.get("vueltaLabel") or f"{_dest} → {_orig}",
+            "localidades": _d.get("localidades") or [_orig, _dest],
+            "url": _url,
+            "paginaPropia": True,
+            "urlsPorDia": {"habiles": _url, "sabados": _url, "domingos": _url},
+            "frecuencias": _pf,
+            "salidas": _ps,
+            "novedad": f"Verano 2026–2027 MTOP DNT ({_d.get('vigenciaFrom', '2026-12-19')} al {_d.get('vigenciaTo', '2027-02-28')}) · Solo Blogger",
+            "postsRelacionados": [
+                {"titulo": "Guía Oficial COT (8 Rutas Interdepartamentales)", "url": f"{_BLOG_BASE}/p/horarios-cot-guia-todas-lineas.html", "diaTipo": "general"},
+            ],
+            "destacada": _cid in ("MVD-PDE", "MVD-COL", "MVD-CHU"),
         })
         _existing_uids.add(_uid)
 

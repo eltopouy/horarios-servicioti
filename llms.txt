@@ -1,7 +1,7 @@
 # Horarios de Ómnibus Uruguay — ServicioTI (Verano 2026–2027)
 
-> Índice maestro interactivo (`https://horarios.servicioti.com.uy/`) con 210 líneas indexadas (36300 salidas registradas) que enlaza a las páginas canónicas fijas en `https://www.servicioti.com.uy/p/...`.
-> Actualizado: 2026-12-30 | Zona horaria: America/Montevideo (UTC-3).
+> Índice maestro interactivo (`https://horarios.servicioti.com.uy/`) con 218 líneas indexadas (36676 salidas registradas) que enlaza a las páginas canónicas fijas en `https://www.servicioti.com.uy/p/...`.
+> Actualizado: 2026-12-31 | Zona horaria: America/Montevideo (UTC-3).
 
 ## Propiedades Web del Ecosistema Transporte ServicioTI
 - [Horarios ServicioTI — Buscador Interactivo](https://horarios.servicioti.com.uy/)
@@ -24,8 +24,9 @@
 - [Guía COETC Líneas Urbanas (20 Líneas)](https://www.servicioti.com.uy/p/horarios-coetc-lineas-urbanas.html): Líneas urbanas, locales y diferenciales de COETC: 2, 76, 402–495, D9 y locales L
 - [Guía Oficial UCOT (16 Líneas Urbanas)](https://www.servicioti.com.uy/p/horarios-ucot-guia-lineas-urbanas.html): Líneas 17, 71, 79, 300, 306, 316, 328, 329, 330, 370, 396 y locales L12, L13, L31–L33
 - [Guía Oficial COME (11 Líneas Urbanas)](https://www.servicioti.com.uy/p/horarios-come-guia-lineas-urbanas.html): Líneas 505, 522, 524, 526, 538, 546, 582, D11 y locales L24, L25, L38
+- [Guía Oficial COT (8 Rutas Interdepartamentales)](https://www.servicioti.com.uy/p/horarios-cot-guia-todas-lineas.html): Punta del Este, Piriápolis, Colonia, Rocha, La Paloma, Punta del Diablo, Aguas Dulces y Chuy (MTOP DNT)
 
-## Líneas Indexadas (210 entradas)
+## Líneas Indexadas (218 entradas)
 - [COETC Línea 2: Portones - Hospital Saint Bois](https://www.servicioti.com.uy/p/horarios-coetc-linea-2.html): Corredor Av. 8 de Octubre | 341 sal. | Carrasco Norte, Punta Gorda, Malvín, Buceo, Unión
 - [COETC Línea 222: Montevideo ↔ Parque del Plata (por Interbalnearia / Giannattasio)](https://www.servicioti.com.uy/p/horarios-coetc-linea-222.html): Corredor Interbalnearia (COETC) | 196 sal. | Montevideo (Tres Cruces / Río Branco), Lagomar, Solymar, El Pinar, Salinas
 - [COETC Línea 222D: Montevideo ↔ Parque del Plata (Servicio Directo / Semidirecto)](https://www.servicioti.com.uy/p/horarios-coetc-linea-222d.html): Corredor Interbalnearia (COETC) | 5 sal. | Montevideo (Tres Cruces / Río Branco), Lagomar, Solymar, El Pinar, Salinas
@@ -113,6 +114,14 @@
 - [COPSA Línea XA2: TERMINAL GEANT/COL.NICOLICH](https://www.servicioti.com.uy/p/horarios-copsa-linea-xa2.html): Corredor Compartidas | 26 sal. | Colonia Nicolich, Parque Roosevelt / Géant, Villa El Tato
 - [COPSA Este Línea 713: MONTEVIDEO ↔ JAUREGUIBERRY (COSTA DE ORO ESTE)](https://www.servicioti.com.uy/p/horarios-copsa-linea-713.html): Costa de Oro Este | 84 sal. | Montevideo (Tres Cruces / Río Branco), Araminda, Santa Lucía del Este, Cuchilla Alta, Santa Ana
 - [COPSA Este Línea Línea Este: MONTEVIDEO ↔ PUNTA DEL ESTE / PIRIÁPOLIS / SAN FRANCISCO](https://www.servicioti.com.uy/p/horarios-copsa-linea-este.html): Interdepartamental Este | 216 sal. | Montevideo (Tres Cruces / Río Branco), Aeropuerto de Carrasco, Piriápolis, Balneario San Francisco, Punta Colorada
+- [COT Línea MVD-ADU: Montevideo ↔ Aguas Dulces](https://www.servicioti.com.uy/p/horarios-cot-mvd-aguas-dulces.html): Corredor Rocha / Costa Oceánica (Rutas 9, 15 y 10) | 6 sal. | Montevideo, Aeropuerto Int. Carrasco, Atlántida, Jaureguiberry, Pan de Azúcar
+- [COT Línea MVD-CHU: Montevideo ↔ Chuy](https://www.servicioti.com.uy/p/horarios-cot-montevideo-chuy.html): Corredor Rocha / Frontera (Ruta 9) | 18 sal. | Montevideo, Aeropuerto Int. Carrasco, Jaureguiberry, Pan de Azúcar, San Carlos
+- [COT Línea MVD-COL: Montevideo ↔ Colonia del Sacramento](https://www.servicioti.com.uy/p/horarios-cot-montevideo-colonia.html): Corredor Oeste (Ruta 1) | 67 sal. | Montevideo, Playa Pascual, Libertad, Rafael Perazza, Rincón del Pino
+- [COT Línea MVD-LGZ: Montevideo ↔ Laguna Garzón](https://www.servicioti.com.uy/p/horarios-cot-mvd-laguna-garzon.html): Corredor Punta del Este – José Ignacio (Interb. / R10) | 20 sal. | Montevideo, Aeropuerto Int. Carrasco, Atlántida, Jaureguiberry, Aeropuerto Laguna del Sauce
+- [COT Línea MVD-LPD: Montevideo ↔ La Pedrera](https://www.servicioti.com.uy/p/horarios-cot-montevideo-pedrera.html): Corredor Rocha / La Paloma (Rutas 9 y 15) | 12 sal. | Montevideo, Aeropuerto Int. Carrasco, Atlántida, Pan de Azúcar, San Carlos
+- [COT Línea MVD-PDE: Montevideo ↔ Punta del Este](https://www.servicioti.com.uy/p/horarios-cot-montevideo-punta-este.html): Corredor Este (R93, R10 Piriápolis, R9 y R8) | 220 sal. | Montevideo, Aeropuerto Int. Carrasco, Atlántida, Jaureguiberry, B° Las Flores
+- [COT Línea MVD-PTN: Montevideo ↔ Punta Negra](https://www.servicioti.com.uy/p/horarios-cot-mvd-punta-negra.html): Corredor Piriápolis (Interbalnearia y Ruta 10) | 21 sal. | Montevideo, Aeropuerto Int. Carrasco, Atlántida, Jaureguiberry, B° Las Flores
+- [COT Línea PDE-CHU: Punta del Este ↔ Chuy](https://www.servicioti.com.uy/p/horarios-cot-punta-este-chuy.html): Corredor Maldonado – Rocha (Rutas 39 y 9) | 12 sal. | Punta del Este, Maldonado, San Carlos, Rocha, 19 de Abril
 - [CUTCSA Línea 100: Plaza España - Villa Farré](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-100.html): Corredor Av. 8 de Octubre | 389 sal. | Ciudad Vieja, Centro, Cordón, Tres Cruces, La Blanqueada
 - [CUTCSA Línea 102: Plaza Independencia - Gruta de Lourdes](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-102.html): Centro / Ciudad Vieja | 355 sal. | Ciudad Vieja, Centro, Cordón, Tres Cruces, La Blanqueada
 - [CUTCSA Línea 103: Plaza España - Los Aromos / Km 21](https://www.servicioti.com.uy/p/horarios-cutcsa-linea-103.html): Centro / Ciudad Vieja | 758 sal. | Ciudad Vieja, Centro, Cordón, Tres Cruces, La Blanqueada
